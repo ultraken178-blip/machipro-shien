@@ -152,33 +152,31 @@
         <h3>FREE</h3><p class="for">まずは試しに出したい</p>
         <div class="price">0<small>円/月</small></div>
         <ul><li>掲載 無制限</li><li>販売手数料 15%</li></ul>
-        <a class="btn" href="#early">無料で申し込む</a>
       </div>
       <div class="plan rec"><span class="badge">おすすめ</span>
         <h3>STANDARD</h3><p class="for">商品を揃えて売りたい</p>
         <div class="price">3,000<small>円/月（税込）</small></div>
         <ul><li>掲載 無制限</li><li>販売手数料 10%</li><li>写真撮影 1回</li><li>SNSでのご紹介 月1回</li></ul>
-        <a class="btn" href="https://buy.stripe.com/aFa6oJ1IycPAdTf2uZbQY05">カードで申し込む</a>
       </div>
       <div class="plan">
         <h3>PREMIUM</h3><p class="for">全力で発信したい</p>
         <div class="price">8,000<small>円/月（税込）</small></div>
         <ul><li>掲載 無制限</li><li>販売手数料 7%</li><li>写真撮影 無制限</li><li>SNSでのご紹介 月3回</li><li>インフルエンサー連携</li></ul>
-        <a class="btn" href="https://buy.stripe.com/aFadRbevk5n82ax8TnbQY06">カードで申し込む</a>
       </div>
     </div>
     <div class="notice">現在、酒類の出品はお受けしていません。静岡県内の生産者・事業者の方が対象です。対象外の品だった場合はご連絡のうえ、お支払い済みの料金は全額返金します。お申し込みのあと、2営業日以内に担当からご連絡します。</div>
+    <p style="text-align:center;margin-top:22px"><a class="btn" href="#early">出品を申し込む</a></p>
   </section>
 
   <!-- FREEプランの申し込み・写真の送付 -->
   <section class="svc" id="early">
-    <h2>FREEプランのお申し込み・品の写真の送付</h2>
-    <p class="lead">FREEプランはこちらからお申し込みください。STANDARD・PREMIUMをカードでお申し込みいただいた方も、ここから品の写真を送れます。2営業日以内に担当からご連絡します。</p>
+    <h2>出品のお申し込み（しずおか作り手市場）</h2>
+    <p class="lead">プランを選んで、必要事項を入力してください。STANDARD・PREMIUMは、送信のあとにカードのお支払い画面へ進みます。2営業日以内に担当からご連絡します。</p>
     <!-- data-endpoint：Apps Script をデプロイしたURL（gas/設定手順.md）。空のままだと送信せず試作の案内を出す -->
     <form class="doc form" id="early-form" data-endpoint="https://script.google.com/macros/s/AKfycby_3R1FuM4x7MEMmgOjmGkQ_RfFb8kTzM0bKzdhrUJm3XwnIJw9EYhekpGtXxCWBgLX/exec">
       <p><label>お申し込みの内容<br>
         <select name="kind">
-          <option>EC出品 FREE</option><option>EC出品 STANDARD</option><option>EC出品 PREMIUM</option>
+          <option value="EC出品 FREE">FREE（月0円・販売手数料15%）</option><option value="EC出品 STANDARD" selected>STANDARD（月3,000円・販売手数料10%）</option><option value="EC出品 PREMIUM">PREMIUM（月8,000円・販売手数料7%）</option>
         </select></label></p>
       <p><label>会社名・屋号<br><input required name="company"></label></p>
       <p><label>お名前<br><input required name="name"></label></p>
@@ -247,6 +245,7 @@
   var f=document.getElementById('early-form');
   if(f){
     var msgEl=document.getElementById('form-msg'),btn=f.querySelector('button[type=submit]');
+    var setBtn=function(){btn.textContent=/STANDARD|PREMIUM/.test(f.elements.kind.value)?'申し込んで、カードのお支払いへ進む':'申し込みを送る';};f.elements.kind.addEventListener('change',setBtn);setBtn();
     var say=function(t,bad){msgEl.textContent=t;msgEl.style.color=bad?'#B3261E':'';msgEl.hidden=false;};
     // 画像を長い辺2000pxまでのJPEGに縮小してから送る（ブラウザで読めない形式はそのまま）
     var shrink=function(file){return new Promise(function(res){
@@ -279,7 +278,9 @@
           items:el.items.value,msg:el.msg.value,agree:el.agree.checked,website:el.website.value,photos:photos})});
       }).then(function(r){return r.json();}).then(function(j){
         if(!j.ok){var er=new Error(j.error||'送信に失敗しました。');er.user=true;throw er;}
+        var pay={'EC出品 STANDARD':'https://buy.stripe.com/aFa6oJ1IycPAdTf2uZbQY05','EC出品 PREMIUM':'https://buy.stripe.com/aFadRbevk5n82ax8TnbQY06'}[el.kind.value],mail=el.email.value;
         f.reset();files.length=0;render();
+        if(pay){say('お申し込みを受け付けました（受付番号 '+j.id+'）。続けて、カードのお支払い画面へ移ります…');setTimeout(function(){location.href=pay+'?prefilled_email='+encodeURIComponent(mail)+'&client_reference_id='+String(j.id).replace(/[^A-Za-z0-9_-]/g,'_');},1200);return;}
         say('お申し込みを受け付けました（受付番号 '+j.id+'）。2営業日以内に担当からご連絡します。');
       }).catch(function(err){
         say(err&&err.user?err.message:'送信できませんでした。通信状況を確かめて、もう一度お試しください。',true);
