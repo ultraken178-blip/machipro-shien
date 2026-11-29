@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ホームページ制作のお申し込み｜まちプロ支援サービス</title>
+<meta name="description" content="制作費0円、月10,000円からのホームページ制作。作ったあとの修正・更新と、検索・マップ・AI検索の見直しまで毎月おまかせ。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#FFFFFF; --soft:#F1F5F8; --soft2:#E4F3F7; --ink:#222222; --sub:#555555; --mute:#7A8790; --line:#DCE4EA;
+  --shu:#2E9FBA; --shu-d:#21839A; --shu-soft:#E4F3F7; --ai:#2E9FBA; --ok:#2E9FBA; --accent:#E2553F; --grad:linear-gradient(90deg,#2E9FBA,#8E7CC3);
+  --r:12px; --shadow:0 4px 18px rgba(30,60,80,.08);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.85 "Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.num{font-family:Jost,"Zen Kaku Gothic New",sans-serif;font-weight:300;letter-spacing:.01em}
+h1,h2,h3{text-wrap:balance;margin:0}
+h1,h2,h3,.kind,.finder-top .t,.q-h{word-break:auto-phrase}
+[hidden]{display:none!important}
+
+/* 試作の帯・ヘッダー */
+.testbar{background:var(--ink);color:#F4EEE3;font-size:12px;text-align:center;padding:7px 16px;line-height:1.6}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.seal{width:34px;height:34px;display:grid;place-items:center;background:var(--shu);color:#fff;font:700 18px "Shippori Mincho B1",serif;border-radius:4px}
+.logo b{font-size:14px;line-height:1.2;display:block}
+.logo small{font-size:10.5px;color:var(--mute);letter-spacing:.06em}
+.hdr-tag{font-size:12px;font-weight:700;color:var(--shu);border:1.5px solid var(--shu);border-radius:999px;padding:2px 10px;white-space:nowrap}
+header nav{margin-left:auto;display:flex;gap:22px;font-size:13px}
+header nav a{text-decoration:none;color:var(--sub)}
+header nav a:hover{color:var(--shu)}
+.hdr-cta{margin-left:8px}
+@media (max-width:900px){header nav{display:none}.hdr-cta{margin-left:auto}}
+@media (max-width:520px){.hdr-tag{display:none}}
+
+/* ボタン */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font:700 15px "Zen Kaku Gothic New",sans-serif;border-radius:999px;padding:14px 26px;transition:transform .15s,background .15s,box-shadow .15s;line-height:1.3;text-align:center}
+.btn-main{background:var(--shu);color:#fff;box-shadow:0 6px 16px rgba(196,69,43,.28)}
+.btn-main:hover{background:var(--shu-d);transform:translateY(-1px)}
+.btn-line{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--soft)}
+.btn-sm{padding:9px 18px;font-size:13px}
+.btn .pill{background:#fff;color:var(--shu);font-size:11px;border-radius:999px;padding:1px 8px}
+.btn-wrap{position:relative;display:inline-flex}
+.btn-wrap .note{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:#fff;color:var(--shu);border:1.5px solid var(--shu);font-size:11px;font-weight:700;border-radius:999px;padding:0 10px;white-space:nowrap;line-height:20px}
+
+/* ヒーロー */
+.hero{background:linear-gradient(180deg,var(--soft) 0%,#fff 100%);padding:48px 0 64px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:start}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--shu-soft);color:var(--shu);font-weight:700;font-size:13px;border-radius:999px;padding:5px 14px}
+.hero h1{font-size:clamp(30px,4.6vw,50px);line-height:1.35;font-weight:900;margin:18px 0 6px;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--shu)}
+.hero .kind{font-size:clamp(17px,2vw,21px);font-weight:700;margin:0 0 14px}
+.hero .lead{color:var(--sub);margin:0 0 22px;max-width:34em}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px;padding:0;list-style:none}
+.badges li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:13px;line-height:1.4}
+.badges b{display:block;font-size:17px;color:var(--shu)}
+.hero-photo{position:relative;margin:8px 0 0;max-width:520px;border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.hero-photo img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.hero-photo figcaption{position:absolute;right:8px;bottom:6px;font-size:11px;color:#fff;background:rgba(0,0,0,.38);border-radius:4px;padding:1px 8px}
+.mock{position:relative;margin-top:8px;max-width:500px}
+.mock .pc{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+.mock .bar{height:24px;background:var(--soft2);display:flex;gap:5px;align-items:center;padding:0 10px}
+.mock .bar i{width:7px;height:7px;border-radius:50%;background:#D8CDBF}
+.mock .scr{aspect-ratio:16/8.4;padding:16px;display:grid;grid-template-columns:1.1fr .9fr;gap:12px}
+.mock .ph{border-radius:8px;background:linear-gradient(160deg,#6E7D5A,#3E4C36 60%,#2B3527);position:relative;overflow:hidden}
+.mock .ph::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-30%;height:70%;background:radial-gradient(ellipse at 50% 0,#9AA77E 0,transparent 70%)}
+.mock .tx{display:flex;flex-direction:column;gap:7px;padding-top:6px}
+.mock .tx span{height:8px;border-radius:4px;background:var(--soft2)}
+.mock .tx span:first-child{height:14px;width:80%;background:var(--ink);opacity:.85}
+.mock .tx .cta{margin-top:auto;height:20px;width:60%;border-radius:999px;background:var(--shu)}
+.mock .sp{position:absolute;right:-6px;bottom:-26px;width:31%;background:#fff;border:6px solid var(--ink);border-radius:20px;box-shadow:var(--shadow);aspect-ratio:9/17;overflow:hidden;display:flex;flex-direction:column}
+.mock .sp .ph{border-radius:0;flex:0 0 44%}
+.mock .sp .tx{padding:8px}
+.mock .sp .tx span{height:6px}
+.mock .sp .tx span:first-child{height:9px}
+.mock .sp .tx .cta{height:14px;margin-top:6px}
+
+/* 診断カード */
+.finder{background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(60,35,20,.12);border:1px solid var(--line);padding:26px 26px 22px;scroll-margin-top:90px}
+.finder-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.finder-top .t{font-weight:900;font-size:17px}
+.finder-top .t small{display:block;font-size:12px;color:var(--mute);font-weight:500}
+.steps-dot{display:flex;gap:6px}
+.steps-dot i{width:22px;height:4px;border-radius:2px;background:var(--line)}
+.steps-dot i.on{background:var(--shu)}
+.q{margin-top:16px}
+.q-h{font-weight:700;font-size:16px;margin:0 0 4px}
+.q-h .c{color:var(--shu);font-family:Jost,sans-serif;font-weight:800;margin-right:6px}
+.q-sub{font-size:12.5px;color:var(--mute);margin:0 0 12px}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--shu)}
+.opt[aria-pressed="true"]{border-color:var(--shu);background:var(--shu-soft)}
+.opt .ic{flex:0 0 40px;height:40px;border-radius:10px;background:var(--soft2);display:grid;place-items:center}
+.opt[aria-pressed="true"] .ic{background:#fff}
+.opt b{display:block;font-size:15px;line-height:1.4}
+.opt small{display:block;font-size:12px;color:var(--mute);line-height:1.5}
+.opts.two .opt{flex-direction:column;align-items:flex-start;gap:2px}
+.back{background:none;border:0;color:var(--mute);font:inherit;font-size:13px;cursor:pointer;padding:6px 0;margin-top:10px}
+.back:hover{color:var(--ink)}
+.result{border:2px solid var(--shu);border-radius:14px;padding:18px;margin-top:6px}
+.result .lbl{font-size:12px;font-weight:700;color:var(--shu)}
+.result .nm{font-size:22px;font-weight:900;margin:2px 0}
+.result .pr{font-size:15px}
+.result .pr .num{font-size:32px;color:var(--ink)}
+.result .first{font-size:12.5px;color:var(--sub);margin-top:2px}
+.summary{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.summary li{font-size:12px;background:var(--soft);border-radius:6px;padding:3px 8px}
+.result .acts{display:grid;gap:10px;margin-top:16px}
+.result .acts .btn{width:100%}
+.result .why{font-size:12.5px;color:var(--sub);margin:12px 0 0}
+.finder-foot{font-size:11.5px;color:var(--mute);margin:14px 0 0;line-height:1.6}
+
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:36px}.mock{display:none}}
+
+/* セクション共通 */
+section{padding:84px 0}
+.sec-soft{background:var(--soft)}
+.sh{text-align:center;margin-bottom:40px}
+.sh .kicker{display:inline-block;background:var(--shu-soft);color:var(--shu);font-weight:700;font-size:12.5px;border-radius:999px;padding:3px 14px;margin-bottom:12px}
+.sh h2{font-size:clamp(24px,3.2vw,34px);font-weight:900;line-height:1.45}
+.sh h2 em{font-style:normal;color:var(--shu)}
+.sh p{color:var(--sub);margin:12px auto 0;max-width:40em}
+
+/* HPとLP */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.vs-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column}
+.vs-card .tag{align-self:flex-start;font-size:12px;font-weight:700;color:#fff;background:var(--ai);border-radius:6px;padding:2px 10px}
+.vs-card.lp .tag{background:var(--shu)}
+.vs-card h3{font-size:22px;font-weight:900;margin:10px 0 2px}
+.vs-card .one{color:var(--sub);margin:0 0 14px;font-size:14px}
+.pages{display:flex;gap:8px;margin:0 0 16px;align-items:flex-end;height:74px}
+.pages span{width:44px;border:1.5px solid var(--ai);border-radius:4px;background:#fff;position:relative}
+.pages span::before{content:"";position:absolute;left:6px;right:6px;top:7px;height:5px;border-radius:2px;background:var(--ai);opacity:.25;box-shadow:0 9px 0 var(--ai),0 18px 0 var(--ai)}
+.lp .pages span{width:60px;border-color:var(--shu)}
+.lp .pages span::before{background:var(--shu)}
+.vs-card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14px}
+.vs-card dt{color:var(--mute);font-size:12.5px;white-space:nowrap;padding-top:2px}
+.vs-card dd{margin:0}
+.vs-card .plan-hint{margin-top:auto;padding-top:16px;font-size:13px;font-weight:700;color:var(--shu)}
+.vs-note{text-align:center;margin:24px 0 0;color:var(--sub);font-size:14px}
+@media (max-width:760px){.vs{grid-template-columns:1fr}}
+
+/* 理由 */
+.reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.reason{background:#fff;border-radius:var(--r);padding:26px;border:1px solid var(--line)}
+.reason .n{font-family:Jost,sans-serif;font-weight:800;color:var(--shu);font-size:13px;letter-spacing:.08em}
+.reason h3{font-size:19px;font-weight:900;margin:6px 0 10px;line-height:1.5;color:var(--shu)}
+.reason p{margin:0;color:var(--sub);font-size:14px}
+.reason .ill{height:110px;border-radius:10px;background:var(--soft);margin-bottom:18px;display:grid;place-items:center}
+@media (max-width:860px){.reasons{grid-template-columns:1fr}}
+
+/* プラン */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{background:#fff;border-radius:var(--r);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;position:relative}
+.plan-h{background:var(--shu);color:#fff;text-align:center;padding:14px 10px 12px}
+.plan-h .en{font-family:Jost,sans-serif;font-weight:800;letter-spacing:.06em;font-size:18px}
+.plan-h .pg{font-size:13px;opacity:.92}
+.plan.pick{border:2px solid var(--shu);box-shadow:var(--shadow)}
+.plan.pick::before{content:"いちばん選ばれています";position:absolute;top:10px;right:10px;background:#fff;color:var(--shu);font-size:10.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:18px}
+.plan-b{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1;text-align:center}
+.plan-b .for{font-size:13px;color:var(--sub);margin:0}
+.plan-b .price{margin:6px 0 0}
+.plan-b .price .num{font-size:42px}
+.plan-b .price small{font-size:14px;margin-left:2px}
+.plan-b .tax{font-size:12px;color:var(--mute)}
+.plan-b .first{background:var(--soft);border-radius:8px;font-size:12.5px;padding:8px;margin:14px 0}
+.plan-b ul{list-style:none;padding:0;margin:0 0 18px;text-align:left;font-size:14px}
+.plan-b li{padding:6px 0 6px 24px;border-bottom:1px dashed var(--line);position:relative}
+.plan-b li::before{content:"";position:absolute;left:4px;top:13px;width:10px;height:6px;border-left:2px solid var(--ok);border-bottom:2px solid var(--ok);transform:rotate(-45deg)}
+.plan-b .btn{margin-top:auto}
+.plans-note{margin:22px auto 0;max-width:720px;background:var(--shu-soft);border-radius:12px;text-align:center;padding:14px 18px;font-size:14px}
+.plans-note b{color:var(--shu)}
+@media (max-width:860px){.plans{grid-template-columns:1fr;max-width:440px;margin:0 auto}}
+
+/* 含まれるもの */
+.incl{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;list-style:none;padding:0;margin:0}
+.incl li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:14px;font-weight:700;display:flex;gap:10px;align-items:center;line-height:1.45}
+.incl li span{font-size:12px;color:var(--mute);font-weight:500;display:block}
+.incl .ck{flex:0 0 24px;height:24px;border-radius:50%;background:var(--shu-soft);position:relative}
+.incl .ck::after{content:"";position:absolute;left:7px;top:6px;width:9px;height:5px;border-left:2px solid var(--shu);border-bottom:2px solid var(--shu);transform:rotate(-45deg)}
+@media (max-width:860px){.incl{grid-template-columns:1fr 1fr}}
+@media (max-width:460px){.incl{grid-template-columns:1fr}}
+
+/* 比較 */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.cmp{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;font-size:14px;background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.cmp th,.cmp td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.cmp thead th{background:var(--soft2);font-size:13px}
+.cmp thead th.me{background:var(--shu);color:#fff;font-size:15px}
+.cmp tbody th{text-align:left;color:var(--sub);font-weight:500;white-space:nowrap;background:#fff}
+.cmp td.me{background:var(--shu-soft);font-weight:700;color:var(--shu)}
+.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+.cmp small{display:block;font-size:11.5px;color:var(--mute);font-weight:500}
+.cmp-note{font-size:12px;color:var(--mute);margin:10px 0 0}
+
+/* 流れ */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;list-style:none;padding:0;margin:0;counter-reset:f}
+.flow li{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 16px;position:relative;counter-increment:f}
+.flow li::before{content:"STEP " counter(f);font-family:Jost,sans-serif;font-weight:800;font-size:12px;color:var(--shu);letter-spacing:.06em}
+.flow b{display:block;font-size:16px;margin:4px 0 6px}
+.flow p{margin:0;font-size:13px;color:var(--sub);line-height:1.7}
+.flow .when{display:inline-block;margin-top:10px;font-size:11.5px;background:var(--soft);border-radius:6px;padding:1px 8px}
+@media (max-width:960px){.flow{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.flow{grid-template-columns:1fr}}
+
+/* 条件・オプション */
+.terms{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.box{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.box h3{font-size:17px;font-weight:900;margin:0 0 12px}
+.box table{width:100%;border-collapse:collapse;font-size:14px}
+.box td{padding:10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.box td:last-child{text-align:right;font-weight:700;padding-left:12px}
+.box ul{margin:0;padding-left:1.2em;font-size:14px;color:var(--sub)}
+.box li{margin:4px 0}
+.box li b{color:var(--ink)}
+@media (max-width:760px){.terms{grid-template-columns:1fr}}
+
+/* よくある質問 */
+.faq{max-width:820px;margin:0 auto}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+.faq summary{cursor:pointer;list-style:none;padding:16px 48px 16px 52px;font-weight:700;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";position:absolute;left:18px;top:14px;font-family:Jost,sans-serif;font-weight:800;color:var(--shu);font-size:18px}
+.faq summary::after{content:"+";position:absolute;right:20px;top:12px;font-size:22px;color:var(--mute)}
+.faq details[open] summary::after{content:"−"}
+.faq .a{padding:0 22px 18px 52px;color:var(--sub);font-size:14px}
+
+/* 最後のCTA */
+.final{background:var(--ink);color:#fff;text-align:center;padding:72px 0}
+.final h2{font-size:clamp(24px,3.4vw,34px);font-weight:900;line-height:1.5}
+.final p{color:#D8D0C6;margin:12px 0 28px}
+.final .row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.final .btn-line{background:transparent;color:#fff;border-color:#fff}
+.final .btn-line:hover{background:rgba(255,255,255,.08)}
+
+footer{background:#1B1815;color:#B8AFA5;font-size:12.5px;padding:28px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+footer a{color:#D8D0C6;text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+/* スマホの固定ボタン */
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(255,255,255,.96);border-top:1px solid var(--line);display:none}
+.sticky-cta .btn{width:100%}
+@media (max-width:760px){.sticky-cta{display:block}body{padding-bottom:76px}}
+
+/* ===== 水色を主役に、見やすく ===== */
+.num{font-weight:600}
+body{font-weight:500}
+h1,h2,h3,.hero h1,.sh h2,.final h2,.result .nm,.finder-top .t,.vs-card h3,.reason h3,.box h3,.q-h,.opt b,.flow b{font-weight:700}
+.hero{background:linear-gradient(135deg,#E4F3F7 0%,#EEEAF7 100%)}
+.hero h1 em{color:var(--shu-d)}
+.seal{width:26px;height:26px;font-size:0;border-radius:6px;background:var(--grad)}
+.logo b{font-size:16px;font-weight:700;letter-spacing:.06em}
+.logo small{letter-spacing:.02em}
+.hdr-tag{border:2px solid var(--shu);color:var(--shu-d)}
+.eyebrow{background:#fff;color:var(--shu-d)}
+.btn{border-radius:8px}
+.btn-main{background:var(--shu);box-shadow:0 3px 0 var(--shu-d)}
+.btn-main:hover{background:var(--shu-d);transform:translateY(1px);box-shadow:0 2px 0 var(--shu-d)}
+.btn-line{border:2px solid var(--shu);color:var(--shu-d)}
+.btn-line:hover{background:var(--shu-soft)}
+.finder{border:2px solid var(--shu)}
+.q-h .c,.result .lbl{color:var(--shu-d)}
+.result{border-color:var(--shu)}
+.result .first{background:var(--hot-soft,#FDEDE9)}
+.badges li{border-color:#fff;box-shadow:var(--shadow)}
+.badges b{color:var(--shu-d)}
+.sh{text-align:center}
+.sh .kicker{background:#fff;color:var(--shu-d);border:1px solid var(--shu)}
+.sh h2::after{content:"";display:block;width:48px;height:4px;border-radius:2px;background:var(--grad);margin:16px auto 0}
+.sh h2 em{color:var(--accent)}
+.vs-card,.reason,.plan,.box,.faq details{box-shadow:var(--shadow);border-color:var(--line)}
+.vs-card .tag{background:var(--shu)}
+.vs-card.lp .tag{background:#8E7CC3}
+.lp .pages span{border-color:#8E7CC3}
+.lp .pages span::before{background:#8E7CC3}
+.reason h3{color:var(--shu-d)}
+.reason .ill{background:var(--shu-soft)}
+.plan-h{background:var(--shu)}
+.plan.pick::before{color:var(--shu-d)}
+.plan-b .first{background:var(--soft)}
+.plans-note{background:var(--shu-soft)}
+.plans-note b{color:var(--shu-d)}
+.incl .ck{background:var(--shu-soft)}
+.incl .ck::after{border-color:var(--shu-d)}
+.cmp thead th.me{background:var(--shu)}
+.cmp td.me{color:var(--shu-d)}
+.flow li::before{color:var(--shu-d)}
+.faq summary::before{color:var(--shu)}
+.final{background:linear-gradient(135deg,#2E9FBA,#5B8FC9 60%,#8E7CC3)}
+.final p{color:#E8F4F8}
+.final .btn-main{background:#fff;color:var(--shu-d);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.final .btn-main:hover{background:#F1F8FB}
+.btn-wrap .note{color:var(--shu-d);border-color:#fff}
+footer{background:#25404B;color:#CFDCE2}
+.testbar{background:#FFF6E0;color:#7A4A10}
+</style>
+</head>
+<body>
+
+<div class="testbar">試作ページです。「カードで申し込む」はStripeのテスト環境につながっています（テスト用カード 4242 4242 4242 4242／実際の請求は発生しません）。</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html"><span class="seal" aria-hidden="true">町</span><span><b>まちプロ支援サービス</b><small>運営：株式会社まちのプロデューサーズ</small></span></a>
+    <span class="hdr-tag">ホームページ制作</span>
+    <nav aria-label="ページ内">
+      <a href="#hp-lp">HPとLPの違い</a><a href="#plans">料金</a><a href="#flow">公開までの流れ</a><a href="#faq">よくある質問</a>
+    </nav>
+    <a class="btn btn-main btn-sm hdr-cta" href="#finder">申し込む</a>
+  </div>
+</header>
+
+<main>
+<!-- ヒーロー -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">ホームページ制作のお申し込みページ</span>
+      <h1>制作費<em>0円</em>。<br>月<em class="num">10,000</em>円で、<br>あなたのお店のホームページを。</h1>
+      <p class="kind">作って終わりにしない、月額制のホームページ制作</p>
+      <p class="lead">文章の作成から公開後の修正・更新、Google検索・Googleマップ・AI検索での見え方の見直しまで、毎月まちプロがおこないます。ドメイン・サーバー代も月額に込みです。</p>
+      <ul class="badges">
+        <li>初期費用<b class="num">5,000円</b></li>
+        <li>修正・更新<b>月5回まで</b></li>
+        <li>公開まで<b>2〜4週間</b></li>
+        <li>お申し込み<b>オンラインで完結</b></li>
+      </ul>
+      <figure class="hero-photo"><img src="img/hp.jpg" alt="お店のホームページをデザインする制作担当"></figure>
+    </div>
+
+    <!-- 4つの質問で、プランが決まる -->
+    <div class="finder" id="finder" aria-live="polite">
+      <div class="finder-top">
+        <div class="t">30秒でプランが決まります<small>4つの質問に答えると、そのまま申し込めます</small></div>
+        <div class="steps-dot" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      <div class="q" data-step="1">
+        <p class="q-h"><span class="c">Q1</span>つくりたいのは、どちらに近いですか？</p>
+        <p class="q-sub">迷ったら「おまかせ」で大丈夫です。<a href="#hp-lp">違いを見る</a></p>
+        <div class="opts">
+          <button type="button" class="opt" data-k="type" data-v="hp"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#24405A" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 12h4M8 15h8"/></svg></span><span><b>ホームページ</b><small>お店・会社の情報を、何ページかに分けて載せたい</small></span></button>
+          <button type="button" class="opt" data-k="type" data-v="lp"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C4452B" stroke-width="1.8"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10 6h4M10 9h4M10 17h4"/></svg></span><span><b>LP（ランディングページ）</b><small>ひとつの商品・サービスを、縦長の1ページで伝えたい</small></span></button>
+          <button type="button" class="opt" data-k="type" data-v="any"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5E5650" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17h.01"/></svg></span><span><b>おまかせ</b><small>どちらがいいか、相談して決めたい</small></span></button>
+        </div>
+      </div>
+
+      <div class="q" data-step="2" hidden>
+        <p class="q-h"><span class="c">Q2</span>載せたいページは、いくつくらいですか？</p>
+        <p class="q-sub">例：トップ・メニュー・店舗案内・お問い合わせ なら4ページ</p>
+        <div class="opts two">
+          <button type="button" class="opt" data-k="pages" data-v="1"><b>1ページ</b><small>情報をまとめて1枚に</small></button>
+          <button type="button" class="opt" data-k="pages" data-v="6"><b>2〜6ページ</b><small>メニューやアクセスも</small></button>
+          <button type="button" class="opt" data-k="pages" data-v="12"><b>7〜12ページ</b><small>施工例・実績なども</small></button>
+          <button type="button" class="opt" data-k="pages" data-v="0"><b>わからない</b><small>おすすめを知りたい</small></button>
+        </div>
+        <button type="button" class="back" data-back>← ひとつ戻る</button>
+      </div>
+
+      <div class="q" data-step="3" hidden>
+        <p class="q-h"><span class="c">Q3</span>どんなお仕事ですか？</p>
+        <p class="q-sub">似たお店の作り方を参考に、構成をご提案します。</p>
+        <div class="opts two">
+          <button type="button" class="opt" data-k="biz" data-v="food"><b>飲食店</b><small>カフェ・居酒屋など</small></button>
+          <button type="button" class="opt" data-k="biz" data-v="beauty"><b>美容・健康</b><small>サロン・整体など</small></button>
+          <button type="button" class="opt" data-k="biz" data-v="shop"><b>お店・ものづくり</b><small>小売・食品・工芸</small></button>
+          <button type="button" class="opt" data-k="biz" data-v="build"><b>建築・住まい</b><small>工務店・リフォーム</small></button>
+          <button type="button" class="opt" data-k="biz" data-v="pro"><b>士業・会社</b><small>事務所・企業</small></button>
+          <button type="button" class="opt" data-k="biz" data-v="other"><b>そのほか</b><small>宿・教室・団体など</small></button>
+        </div>
+        <button type="button" class="back" data-back>← ひとつ戻る</button>
+      </div>
+
+      <div class="q" data-step="4" hidden>
+        <p class="q-h"><span class="c">Q4</span>動画も載せますか？</p>
+        <p class="q-sub">お持ちの動画をサイトに載せる場合は、初回のみ5,000円です（決済画面で追加できます）。</p>
+        <div class="opts two">
+          <button type="button" class="opt" data-k="video" data-v="no"><b>載せない</b><small>写真と文章で</small></button>
+          <button type="button" class="opt" data-k="video" data-v="yes"><b>載せたい</b><small>初回のみ +5,000円</small></button>
+        </div>
+        <button type="button" class="back" data-back>← ひとつ戻る</button>
+      </div>
+
+      <div class="q" data-step="5" hidden>
+        <div class="result">
+          <div class="lbl">あなたにおすすめのプラン</div>
+          <div class="nm" id="r-name"></div>
+          <div class="pr"><span class="num" id="r-price"></span>円/月（税込）</div>
+          <div class="first" id="r-first"></div>
+          <ul class="summary" id="r-summary"></ul>
+          <div class="acts">
+            <a class="btn btn-main" id="r-pay" href="#">このプランをカードで申し込む</a>
+            <a class="btn btn-line" href="https://line.me/R/ti/p/%40397ganyr">申し込む前にLINEで相談する</a>
+          </div>
+          <p class="why" id="r-why"></p>
+        </div>
+        <button type="button" class="back" data-restart>← はじめからやり直す</button>
+      </div>
+
+      <p class="finder-foot">カードでのお申し込みのあと、ヒアリングフォーム（10分ほど）にご記入いただくと、担当からご連絡します。ここで選んだ内容（HPかLPか・ページ数・業種）は、お支払いの記録に添えて担当に届きます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- HPとLPの違い -->
+<section id="hp-lp" style="scroll-margin-top:70px">
+  <div class="wrap">
+    <div class="sh"><span class="kicker">どちらをつくる？</span><h2>「ホームページ」と「LP」の違い</h2><p>どちらも同じ月額で承ります。違いは、何を伝えるためのページか、です。</p></div>
+    <div class="vs">
+      <div class="vs-card">
+        <span class="tag">HP</span>
+        <h3>ホームページ</h3>
+        <p class="one">お店や会社の「名刺」と「案内所」。</p>
+        <div class="pages" aria-hidden="true"><span style="height:60px"></span><span style="height:60px"></span><span style="height:60px"></span><span style="height:60px"></span></div>
+        <dl>
+          <dt>ページ</dt><dd>トップ・メニュー・アクセスなど、いくつかに分かれる</dd>
+          <dt>載せるもの</dt><dd>お店の情報全般（営業時間、場所、料金、スタッフ、実績）</dd>
+          <dt>見る人</dt><dd>名前を検索した人、マップから来た人、取引先</dd>
+          <dt>向いている</dt><dd>店舗、事務所、会社、教室</dd>
+        </dl>
+        <p class="plan-hint">→ ページ数に合わせて、ライト／スタンダード／アドバンス</p>
+      </div>
+      <div class="vs-card lp">
+        <span class="tag">LP</span>
+        <h3>LP（ランディングページ）</h3>
+        <p class="one">ひとつのことを伝えきる「チラシ」。</p>
+        <div class="pages" aria-hidden="true"><span style="height:74px"></span></div>
+        <dl>
+          <dt>ページ</dt><dd>縦に長い1ページ</dd>
+          <dt>載せるもの</dt><dd>ひとつの商品・サービス・キャンペーンだけ</dd>
+          <dt>見る人</dt><dd>広告やSNS、チラシのQRコードから来た人</dd>
+          <dt>向いている</dt><dd>新商品、イベント、体験の申し込み、求人</dd>
+        </dl>
+        <p class="plan-hint">→ 1ページなので、ライトプラン</p>
+      </div>
+    </div>
+    <p class="vs-note">決めきれない方は「おまかせ」をお選びください。ヒアリングのあとに、担当からご提案します。</p>
+  </div>
+</section>
+
+<!-- 選ばれる理由 -->
+<section class="sec-soft">
+  <div class="wrap">
+    <div class="sh"><span class="kicker">まちプロのホームページ制作</span><h2>つくる。直す。見直す。<br>公開してからも、ずっとおまかせ。</h2></div>
+    <div class="reasons">
+      <div class="reason">
+        <div class="ill" aria-hidden="true"><svg width="120" height="70" viewBox="0 0 120 70" fill="none"><rect x="10" y="8" width="70" height="50" rx="6" fill="#fff" stroke="#E7DFD4"/><rect x="18" y="16" width="30" height="5" rx="2" fill="#24201D"/><rect x="18" y="26" width="52" height="4" rx="2" fill="#E7DFD4"/><rect x="18" y="34" width="44" height="4" rx="2" fill="#E7DFD4"/><rect x="18" y="45" width="22" height="7" rx="3.5" fill="#C4452B"/><circle cx="92" cy="40" r="16" fill="#FCEDE8"/><path d="M86 40l4 4 8-8" stroke="#C4452B" stroke-width="2.5" fill="none"/></svg></div>
+        <div class="n">01</div>
+        <h3>文章づくりから、<br>まるごとおまかせ</h3>
+        <p>ヒアリングフォームの回答をもとに、ページの構成と文章をこちらで用意します。パソコンが苦手な方でも、確認して「OK」と返すだけです。</p>
+      </div>
+      <div class="reason">
+        <div class="ill" aria-hidden="true"><svg width="120" height="70" viewBox="0 0 120 70" fill="none"><rect x="30" y="6" width="34" height="58" rx="7" fill="#fff" stroke="#E7DFD4"/><rect x="36" y="16" width="22" height="5" rx="2" fill="#E7DFD4"/><rect x="36" y="26" width="16" height="5" rx="2" fill="#06C755"/><rect x="44" y="36" width="14" height="5" rx="2" fill="#E7DFD4"/><text x="72" y="32" font-family="Inter,sans-serif" font-weight="800" font-size="20" fill="#C4452B">×5</text><text x="72" y="48" font-size="10" fill="#8D847C">回/月</text></svg></div>
+        <div class="n">02</div>
+        <h3>修正・更新は、<br>LINEで頼むだけ</h3>
+        <p>メニューの値段、営業日の変更、写真の差し替え。月5回まで、LINEやメールで送っていただければこちらで直します。</p>
+      </div>
+      <div class="reason">
+        <div class="ill" aria-hidden="true"><svg width="120" height="70" viewBox="0 0 120 70" fill="none"><rect x="10" y="10" width="62" height="14" rx="7" fill="#fff" stroke="#E7DFD4"/><circle cx="20" cy="17" r="3" stroke="#8D847C" stroke-width="1.5"/><rect x="10" y="30" width="62" height="30" rx="6" fill="#fff" stroke="#E7DFD4"/><path d="M30 50c0-6 6-12 6-12s6 6 6 12a6 6 0 0 1-12 0z" fill="#C4452B" transform="translate(-6 -6)"/><rect x="42" y="38" width="22" height="4" rx="2" fill="#E7DFD4"/><rect x="42" y="46" width="16" height="4" rx="2" fill="#E7DFD4"/><path d="M84 46l8-10 8 6 10-16" stroke="#2F7A55" stroke-width="2.5" fill="none"/></svg></div>
+        <div class="n">03</div>
+        <h3>検索・マップ・AI検索での<br>見え方を毎月見直す</h3>
+        <p>Google検索、Googleマップ、ChatGPTなどのAI検索で、お店がどう表示されているかを毎月確認し、直すところを直します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 料金 -->
+<section id="plans" style="scroll-margin-top:70px">
+  <div class="wrap">
+    <div class="sh"><span class="kicker">料金</span><h2>プランの違いは、<em>ページ数だけ</em>。</h2><p>どのプランも、制作・修正・見直し・ドメイン・サーバーまで含んだ金額です。</p></div>
+    <div class="plans">
+      <div class="plan">
+        <div class="plan-h"><div class="en">LIGHT</div><div class="pg">ライト｜1ページ</div></div>
+        <div class="plan-b">
+          <p class="for">LP、または情報を1ページにまとめたい方に</p>
+          <div class="price"><span class="num">10,000</span><small>円/月</small></div>
+          <div class="tax">税込</div>
+          <div class="first">初回のお支払い <b>15,000円</b><br>（初期費用5,000円＋1か月分）</div>
+          <ul><li>1ページ（LPにも対応）</li><li>文章の作成</li><li>毎月の見直し（検索・マップ・AI検索）</li><li>修正・更新 月5回まで</li></ul>
+          <a class="btn btn-main" data-plan="light" href="https://buy.stripe.com/test_dRm7sNfzo5n84iFb1vbQY07">カードで申し込む</a>
+        </div>
+      </div>
+      <div class="plan pick">
+        <div class="plan-h"><div class="en">STANDARD</div><div class="pg">スタンダード｜2〜6ページ</div></div>
+        <div class="plan-b">
+          <p class="for">メニューやアクセスも載せたい方に</p>
+          <div class="price"><span class="num">16,000</span><small>円/月</small></div>
+          <div class="tax">税込</div>
+          <div class="first">初回のお支払い <b>21,000円</b><br>（初期費用5,000円＋1か月分）</div>
+          <ul><li>2〜6ページ</li><li>文章の作成</li><li>毎月の見直し（検索・マップ・AI検索）</li><li>修正・更新 月5回まで</li></ul>
+          <a class="btn btn-main" data-plan="standard" href="https://buy.stripe.com/test_00w4gBgDs3f0bL7fhLbQY08">カードで申し込む</a>
+        </div>
+      </div>
+      <div class="plan">
+        <div class="plan-h"><div class="en">ADVANCE</div><div class="pg">アドバンス｜7〜12ページ</div></div>
+        <div class="plan-b">
+          <p class="for">施工例・実績など、情報量の多い方に</p>
+          <div class="price"><span class="num">21,000</span><small>円/月</small></div>
+          <div class="tax">税込</div>
+          <div class="first">初回のお支払い <b>26,000円</b><br>（初期費用5,000円＋1か月分）</div>
+          <ul><li>7〜12ページ</li><li>文章の作成</li><li>毎月の見直し（検索・マップ・AI検索）</li><li>修正・更新 月5回まで</li></ul>
+          <a class="btn btn-main" data-plan="advance" href="https://buy.stripe.com/test_7sY4gBgDs4j402p2uZbQY09">カードで申し込む</a>
+        </div>
+      </div>
+    </div>
+    <p class="plans-note"><b>制作費は0円</b>。かかるのは初期費用5,000円と月額だけです。最低契約期間は6か月、その後はいつでも解約できます。</p>
+  </div>
+</section>
+
+<!-- 含まれるもの -->
+<section class="sec-soft" style="padding-top:64px">
+  <div class="wrap">
+    <div class="sh"><span class="kicker">全プラン共通</span><h2>月額に、ぜんぶ含まれています</h2></div>
+    <ul class="incl">
+      <li><i class="ck"></i><div>オリジナルデザイン<span>テンプレートの使い回しなし</span></div></li>
+      <li><i class="ck"></i><div>スマホ対応<span>スマホでも見やすく</span></div></li>
+      <li><i class="ck"></i><div>文章の作成<span>ヒアリングをもとに</span></div></li>
+      <li><i class="ck"></i><div>独自ドメイン<span>解約後は無償でお渡し</span></div></li>
+      <li><i class="ck"></i><div>サーバー・SSL<span>管理もこちらで</span></div></li>
+      <li><i class="ck"></i><div>お問い合わせフォーム<span>メールで通知</span></div></li>
+      <li><i class="ck"></i><div>Googleマップ表示<span>地図と道順</span></div></li>
+      <li><i class="ck"></i><div>SNSとの連携<span>Instagram・LINEなど</span></div></li>
+      <li><i class="ck"></i><div>検索・マップ・AI検索の見直し<span>毎月</span></div></li>
+      <li><i class="ck"></i><div>修正・更新<span>月5回まで</span></div></li>
+      <li><i class="ck"></i><div>LINE・メールで相談<span>いつでも</span></div></li>
+      <li><i class="ck"></i><div>LP（1ページ）にも対応<span>ライトプランで</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 比較 -->
+<section>
+  <div class="wrap">
+    <div class="sh"><span class="kicker">くらべてみる</span><h2>自分でつくるか、<br>制作会社に頼むか、まちプロか。</h2></div>
+    <div class="tbl-wrap">
+      <table class="cmp">
+        <thead><tr><th></th><th class="me">まちプロ</th><th>自分でつくる<small>作成ツール・AIなど</small></th><th>一般的な制作会社<small>買い切りの場合</small></th></tr></thead>
+        <tbody>
+          <tr><th>はじめにかかるお金</th><td class="me">5,000円<small>初期費用のみ</small></td><td>ツール代<small>＋自分の作業時間</small></td><td>数十万円〜<small>ページ数による</small></td></tr>
+          <tr><th>毎月かかるお金</th><td class="me">10,000円〜<small>ドメイン・サーバー込み</small></td><td>ツール・サーバー代</td><td>保守契約は別料金のことが多い</td></tr>
+          <tr><th>文章づくり</th><td class="me">おまかせ</td><td>自分で書く</td><td>自分で用意することが多い</td></tr>
+          <tr><th>公開後の修正</th><td class="me">月5回まで込み</td><td>自分で直す</td><td>1回ごとに費用がかかることが多い</td></tr>
+          <tr><th>検索・マップ・AI検索</th><td class="me">毎月見直す</td><td>自分で調べて直す</td><td>別契約</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cmp-note">※ 自分でつくる場合・制作会社の場合は、一般的な例です。</p>
+  </div>
+</section>
+
+<!-- 流れ -->
+<section class="sec-soft" id="flow" style="scroll-margin-top:70px">
+  <div class="wrap">
+    <div class="sh"><span class="kicker">公開までの流れ</span><h2>お申し込みから、<em>2〜4週間</em>で公開</h2></div>
+    <ol class="flow">
+      <li><b>プランを選ぶ</b><p>上の4つの質問に答えると、合うプランがわかります。</p><span class="when">30秒</span></li>
+      <li><b>カードで申し込む</b><p>Stripeの安全な決済画面で、初回分をお支払いいただきます。</p><span class="when">3分</span></li>
+      <li><b>ヒアリングに回答</b><p>お店のこと、載せたいこと、写真などをフォームでお送りください。</p><span class="when">10分ほど</span></li>
+      <li><b>初稿の確認</b><p>こちらで構成・文章・デザインをつくり、ご確認いただきます。</p><span class="when">修正のご相談も</span></li>
+      <li><b>公開</b><p>公開後も毎月、修正・更新と見え方の見直しを続けます。</p><span class="when">2〜4週間で</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 条件・オプション -->
+<section>
+  <div class="wrap">
+    <div class="sh"><span class="kicker">お申し込みの前に</span><h2>オプションと、ご契約の条件</h2></div>
+    <div class="terms">
+      <div class="box">
+        <h3>オプション（税込）</h3>
+        <table>
+          <tr><td>動画の掲載<br><small style="color:var(--mute)">決済画面で追加できます</small></td><td>初回のみ 5,000円</td></tr>
+          <tr><td>スタッフによる現地撮影<br><small style="color:var(--mute)">撮影後に請求書でお支払い</small></td><td>1回 20,000円<br>＋交通費実費</td></tr>
+        </table>
+      </div>
+      <div class="box">
+        <h3>ご契約の条件</h3>
+        <ul>
+          <li>最低契約期間は<b>6か月</b>（お申し込み日から数えます）。その後は1か月ごとの自動更新で、いつでも解約できます。</li>
+          <li>最低お支払い総額（初期費用込み）：ライト 65,000円／スタンダード 101,000円／アドバンス 131,000円</li>
+          <li>月額はお申し込み日から発生します。公開までの目安は2〜4週間です。</li>
+          <li>解約後はサイトの公開を停止します。ドメインは無償でお渡しできます。</li>
+          <li>検索順位や問い合わせ件数を保証するものではありません。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- よくある質問 -->
+<section class="sec-soft" id="faq" style="scroll-margin-top:70px">
+  <div class="wrap">
+    <div class="sh"><span class="kicker">よくある質問</span><h2>よくあるご質問</h2></div>
+    <div class="faq">
+      <details><summary>ホームページとLP、どちらにすればいいですか？</summary><div class="a">お店や会社の情報をひととおり載せたいならホームページ、ひとつの商品・イベント・募集だけを伝えたいならLPが向いています。迷ったら「おまかせ」で申し込んでいただければ、ヒアリングのあとに担当からご提案します。</div></details>
+      <details><summary>LPはどのプランになりますか？</summary><div class="a">LPは1ページなので、ライトプラン（月10,000円）でおつくりします。</div></details>
+      <details><summary>途中でページを増やせますか？</summary><div class="a">はい。ページ数に合わせて、上のプランに変更できます。LINEかメールでご相談ください。</div></details>
+      <details><summary>解約したら、ホームページはどうなりますか？</summary><div class="a">最低契約期間（6か月）のあとは、いつでも解約できます。解約後はサイトの公開を停止しますが、ドメインは無償でお渡しできます。</div></details>
+      <details><summary>写真がなくても大丈夫ですか？</summary><div class="a">お手持ちのスマホの写真でもおつくりできます。しっかりした写真を使いたい場合は、スタッフの現地撮影（1回20,000円＋交通費）も承ります。</div></details>
+      <details><summary>支払い方法は？</summary><div class="a">クレジットカードです。初回は初期費用と1か月分をお支払いいただき、以降は毎月同じ日に自動でお支払いいただきます。</div></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>あなたのお店のホームページを、<br>つくりましょう。</h2>
+    <p>4つの質問に答えるだけで、合うプランがわかります。</p>
+    <div class="row">
+      <div class="btn-wrap"><span class="note">オンラインで完結</span><a class="btn btn-main" href="#finder" style="padding:16px 34px">プランを選んで申し込む</a></div>
+      <a class="btn btn-line" href="https://line.me/R/ti/p/%40397ganyr" style="padding:16px 34px">LINEで相談する</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>株式会社まちのプロデューサーズ　静岡県三島市大社町18-52 LtG Startup Studio<br><small style="opacity:.75">掲載している写真はイメージです。</small></span>
+    <nav><a href="index.html">ほかのサービス</a><a href="tokushoho.html">特定商取引法に基づく表記</a><a href="terms.html">利用規約</a><a href="privacy.html">プライバシーポリシー</a></nav>
+  </div>
+</footer>
+
+<div class="sticky-cta"><a class="btn btn-main" href="#finder">プランを選んで申し込む</a></div>
+
+<script>
+(function () {
+  var LINKS = {
+    light: 'https://buy.stripe.com/test_dRm7sNfzo5n84iFb1vbQY07',
+    standard: 'https://buy.stripe.com/test_00w4gBgDs3f0bL7fhLbQY08',
+    advance: 'https://buy.stripe.com/test_7sY4gBgDs4j402p2uZbQY09'
+  };
+  var PLANS = {
+    light: { name: 'ライト（1ページ）', price: '10,000', first: '初回のお支払い 15,000円（初期費用5,000円＋1か月分）' },
+    standard: { name: 'スタンダード（2〜6ページ）', price: '16,000', first: '初回のお支払い 21,000円（初期費用5,000円＋1か月分）' },
+    advance: { name: 'アドバンス（7〜12ページ）', price: '21,000', first: '初回のお支払い 26,000円（初期費用5,000円＋1か月分）' }
+  };
+  var LABEL = {
+    type: { hp: 'ホームページ', lp: 'LP', any: 'おまかせ' },
+    pages: { '1': '1ページ', '6': '2〜6ページ', '12': '7〜12ページ', '0': 'ページ数は相談' },
+    biz: { food: '飲食店', beauty: '美容・健康', shop: 'お店・ものづくり', build: '建築・住まい', pro: '士業・会社', other: 'そのほか' },
+    video: { no: '動画なし', yes: '動画あり（+5,000円）' }
+  };
+  var root = document.getElementById('finder');
+  var ans = {}, step = 1, hist = [];
+  var dots = root.querySelectorAll('.steps-dot i');
+
+  function show(n) {
+    step = n;
+    root.querySelectorAll('.q').forEach(function (q) { q.hidden = Number(q.dataset.step) !== n; });
+    dots.forEach(function (d, i) { d.classList.toggle('on', i < Math.min(n, 4)); });
+    root.querySelectorAll('.q[data-step="' + n + '"] .opt').forEach(function (b) { b.setAttribute('aria-pressed', String(ans[b.dataset.k] === b.dataset.v)); });
+  }
+  function planFor() {
+    if (ans.type === 'lp') return 'light';
+    if (ans.pages === '1') return 'light';
+    if (ans.pages === '12') return 'advance';
+    return 'standard';
+  }
+  function result() {
+    var key = planFor(), p = PLANS[key];
+    document.getElementById('r-name').textContent = p.name;
+    document.getElementById('r-price').textContent = p.price;
+    document.getElementById('r-first').textContent = p.first + (ans.video === 'yes' ? '　＋動画の掲載 5,000円（決済画面で追加）' : '');
+    document.getElementById('r-summary').innerHTML = ['type', 'pages', 'biz', 'video'].filter(function (k) { return ans[k] != null; })
+      .map(function (k) { return '<li>' + LABEL[k][ans[k]] + '</li>'; }).join('');
+    var why = ans.type === 'lp' ? 'LPは縦長の1ページなので、ライトプランでおつくりします。'
+      : ans.type === 'any' ? 'まずはいちばん多いスタンダードでご提案します。ヒアリングのあと、ページ数に合わせてプランを変えられます。'
+      : ans.pages === '0' ? 'ページ数が決まっていない方には、いちばん多いスタンダードをおすすめしています。あとから変更できます。'
+      : 'ページ数に合わせたプランです。あとから変更もできます。';
+    document.getElementById('r-why').textContent = why;
+    // 選んだ内容を決済に添えて、担当に届くようにする（Stripeの client_reference_id）
+    var ref = ['type-' + ans.type, 'pages-' + (ans.pages || 'x'), 'biz-' + ans.biz, 'video-' + ans.video].join('_');
+    document.getElementById('r-pay').href = LINKS[key] + '?client_reference_id=' + encodeURIComponent(ref);
+  }
+  root.addEventListener('click', function (e) {
+    var b = e.target.closest('.opt');
+    if (b) {
+      ans[b.dataset.k] = b.dataset.v;
+      hist.push(step);
+      var next = step + 1;
+      if (b.dataset.k === 'type' && b.dataset.v !== 'hp') { delete ans.pages; next = 3; }  // LP・おまかせはページ数を聞かない
+      if (next === 5) result();
+      show(next);
+      return;
+    }
+    if (e.target.closest('[data-back]')) { show(hist.pop() || 1); return; }
+    if (e.target.closest('[data-restart]')) { ans = {}; hist = []; show(1); }
+  });
+  show(1);
+})();
+</script>
+</body>
+</html>
