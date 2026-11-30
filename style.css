@@ -209,3 +209,6 @@ header.site .logo{white-space:nowrap}
 .shindan-btn{display:inline-block;background:var(--hot);color:#fff!important;text-decoration:none;font-weight:900;font-size:clamp(16px,2.2vw,20px);line-height:1.4;border-radius:14px;padding:14px 28px 16px;box-shadow:0 4px 0 #B53A27;max-width:100%}
 .shindan-btn small{display:block;font-size:12.5px;font-weight:700;opacity:.92;margin-bottom:2px}
 @media (max-width:380px){header.site .logo{font-size:13.5px;letter-spacing:.02em;gap:7px}header.site .logo::before{width:22px;height:22px}.hdr-shindan .ar{display:none}.hdr-shindan{padding:8px 12px 8px 8px}}
+/* 診断ボタンが大きくなった分、中くらいの幅ではメニューを隠す（下のタブで移動できる） */
+header.site nav a{white-space:nowrap}
+@media (max-width:1080px){header.site nav{display:none}}

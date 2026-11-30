@@ -391,7 +391,7 @@ footer{background:#25404B;color:#CFDCE2}
 
       <div class="q" data-step="4" hidden>
         <p class="q-h"><span class="c">Q4</span>動画も載せますか？</p>
-        <p class="q-sub">お持ちの動画をサイトに載せる場合は、初回のみ5,000円です（決済画面で追加できます）。</p>
+        <p class="q-sub">お持ちの動画をサイトに載せる場合は、初回のみ5,000円です。</p>
         <div class="opts two">
           <button type="button" class="opt" data-k="video" data-v="no"><b>載せない</b><small>写真と文章で</small></button>
           <button type="button" class="opt" data-k="video" data-v="yes"><b>載せたい</b><small>初回のみ +5,000円</small></button>
@@ -496,7 +496,7 @@ footer{background:#25404B;color:#CFDCE2}
           <div class="tax">税込</div>
           <div class="first">初回のお支払い <b>15,000円</b><br>（初期費用5,000円＋1か月分）</div>
           <ul><li>1ページ（LPにも対応）</li><li>文章の作成</li><li>毎月の見直し（検索・マップ・AI検索）</li><li>修正・更新 月5回まで</li></ul>
-          <a class="btn btn-main" data-plan="light" href="https://buy.stripe.com/bJe00l72S3f0g1n5HbbQY01">カードで申し込む</a>
+          <a class="btn btn-main" data-plan="light" data-hp-plan="light" href="https://buy.stripe.com/bJe00l72S3f0g1n5HbbQY01">カードで申し込む</a>
         </div>
       </div>
       <div class="plan pick">
@@ -507,7 +507,7 @@ footer{background:#25404B;color:#CFDCE2}
           <div class="tax">税込</div>
           <div class="first">初回のお支払い <b>21,000円</b><br>（初期費用5,000円＋1か月分）</div>
           <ul><li>2〜6ページ</li><li>文章の作成</li><li>毎月の見直し（検索・マップ・AI検索）</li><li>修正・更新 月5回まで</li></ul>
-          <a class="btn btn-main" data-plan="standard" href="https://buy.stripe.com/5kQ28t86W02O16td9DbQY02">カードで申し込む</a>
+          <a class="btn btn-main" data-plan="standard" data-hp-plan="standard" href="https://buy.stripe.com/5kQ28t86W02O16td9DbQY02">カードで申し込む</a>
         </div>
       </div>
       <div class="plan">
@@ -518,7 +518,7 @@ footer{background:#25404B;color:#CFDCE2}
           <div class="tax">税込</div>
           <div class="first">初回のお支払い <b>26,000円</b><br>（初期費用5,000円＋1か月分）</div>
           <ul><li>7〜12ページ</li><li>文章の作成</li><li>毎月の見直し（検索・マップ・AI検索）</li><li>修正・更新 月5回まで</li></ul>
-          <a class="btn btn-main" data-plan="advance" href="https://buy.stripe.com/bJe00l1IycPA9CZ2uZbQY03">カードで申し込む</a>
+          <a class="btn btn-main" data-plan="advance" data-hp-plan="advance" href="https://buy.stripe.com/bJe00l1IycPA9CZ2uZbQY03">カードで申し込む</a>
         </div>
       </div>
     </div>
@@ -589,7 +589,7 @@ footer{background:#25404B;color:#CFDCE2}
       <div class="box">
         <h3>オプション（税込）</h3>
         <table>
-          <tr><td>動画の掲載<br><small style="color:var(--mute)">決済画面で追加できます</small></td><td>初回のみ 5,000円</td></tr>
+          <tr><td>動画の掲載<br><small style="color:var(--mute)">お申し込みのときに選べます</small></td><td>初回のみ 5,000円</td></tr>
           <tr><td>スタッフによる現地撮影<br><small style="color:var(--mute)">撮影後に請求書でお支払い</small></td><td>1回 20,000円<br>＋交通費実費</td></tr>
         </table>
       </div>
@@ -681,7 +681,7 @@ footer{background:#25404B;color:#CFDCE2}
     var key = planFor(), p = PLANS[key];
     document.getElementById('r-name').textContent = p.name;
     document.getElementById('r-price').textContent = p.price;
-    document.getElementById('r-first').textContent = p.first + (ans.video === 'yes' ? '　＋動画の掲載 5,000円（決済画面で追加）' : '');
+    document.getElementById('r-first').textContent = p.first + (ans.video === 'yes' ? '　＋動画の掲載 5,000円' : '');
     document.getElementById('r-summary').innerHTML = ['type', 'pages', 'biz', 'video'].filter(function (k) { return ans[k] != null; })
       .map(function (k) { return '<li>' + LABEL[k][ans[k]] + '</li>'; }).join('');
     var why = ans.type === 'lp' ? 'LPは縦長の1ページなので、ライトプランでおつくりします。'
@@ -691,7 +691,9 @@ footer{background:#25404B;color:#CFDCE2}
     document.getElementById('r-why').textContent = why;
     // 選んだ内容を決済に添えて、担当に届くようにする（Stripeの client_reference_id）
     var ref = ['type-' + ans.type, 'pages-' + (ans.pages || 'x'), 'biz-' + ans.biz, 'video-' + ans.video].join('_');
-    document.getElementById('r-pay').href = LINKS[key] + '?client_reference_id=' + encodeURIComponent(ref);
+    var pay = document.getElementById('r-pay');
+    pay.href = LINKS[key] + '?client_reference_id=' + encodeURIComponent(ref);
+    pay.dataset.hpPlan = key; pay.dataset.video = ans.video === 'yes' ? 'yes' : 'no'; pay.dataset.ref = ref;  // 押すとオプション選択（hp-options.js）
   }
   root.addEventListener('click', function (e) {
     var b = e.target.closest('.opt');
@@ -710,5 +712,6 @@ footer{background:#25404B;color:#CFDCE2}
   show(1);
 })();
 </script>
+<script src="hp-options.js?v=1"></script>
 </body>
 </html>
