@@ -313,6 +313,13 @@ h1,h2,h3,.hero h1,.sh h2,.final h2,.result .nm,.finder-top .t,.vs-card h3,.reaso
 .btn-wrap .note{color:var(--shu-d);border-color:#fff}
 footer{background:#25404B;color:#CFDCE2}
 .testbar{background:#FFF6E0;color:#7A4A10}
+.vs-photo{margin:0 0 18px;border-radius:12px;overflow:hidden;background:var(--soft)}
+.vs-photo img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.reason .ill.photo{height:auto;padding:0;overflow:hidden;display:block}
+.reason .ill.photo img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.flow-photo{margin:0 auto 32px;max-width:920px;border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.flow-photo img{display:block;width:100%;aspect-ratio:21/9;object-fit:cover;object-position:50% 40%}
+@media (max-width:700px){.flow-photo img{aspect-ratio:3/2}}
 </style>
 </head>
 <body>
@@ -429,7 +436,7 @@ footer{background:#25404B;color:#CFDCE2}
         <span class="tag">HP</span>
         <h3>ホームページ</h3>
         <p class="one">お店や会社の「名刺」と「案内所」。</p>
-        <div class="pages" aria-hidden="true"><span style="height:60px"></span><span style="height:60px"></span><span style="height:60px"></span><span style="height:60px"></span></div>
+        <figure class="vs-photo"><img src="img/hp-site.jpg" alt="パン屋さんのカウンターに置いたノートパソコンに、いくつかのページに分かれたお店のホームページが表示されている" loading="lazy"></figure>
         <dl>
           <dt>ページ</dt><dd>トップ・メニュー・アクセスなど、いくつかに分かれる</dd>
           <dt>載せるもの</dt><dd>お店の情報全般（営業時間、場所、料金、スタッフ、実績）</dd>
@@ -442,7 +449,7 @@ footer{background:#25404B;color:#CFDCE2}
         <span class="tag">LP</span>
         <h3>LP（ランディングページ）</h3>
         <p class="one">ひとつのことを伝えきる「チラシ」。</p>
-        <div class="pages" aria-hidden="true"><span style="height:74px"></span></div>
+        <figure class="vs-photo"><img src="img/lp-phone.jpg" alt="スマートフォンに縦に長い1ページの告知ページが表示され、そばにQRコード付きのチラシがある" loading="lazy"></figure>
         <dl>
           <dt>ページ</dt><dd>縦に長い1ページ</dd>
           <dt>載せるもの</dt><dd>ひとつの商品・サービス・キャンペーンだけ</dd>
@@ -462,19 +469,19 @@ footer{background:#25404B;color:#CFDCE2}
     <div class="sh"><span class="kicker">まちプロのホームページ制作</span><h2>つくる。直す。見直す。<br>公開してからも、ずっとおまかせ。</h2></div>
     <div class="reasons">
       <div class="reason">
-        <div class="ill" aria-hidden="true"><svg width="120" height="70" viewBox="0 0 120 70" fill="none"><rect x="10" y="8" width="70" height="50" rx="6" fill="#fff" stroke="#E7DFD4"/><rect x="18" y="16" width="30" height="5" rx="2" fill="#24201D"/><rect x="18" y="26" width="52" height="4" rx="2" fill="#E7DFD4"/><rect x="18" y="34" width="44" height="4" rx="2" fill="#E7DFD4"/><rect x="18" y="45" width="22" height="7" rx="3.5" fill="#C4452B"/><circle cx="92" cy="40" r="16" fill="#FCEDE8"/><path d="M86 40l4 4 8-8" stroke="#C4452B" stroke-width="2.5" fill="none"/></svg></div>
+        <div class="ill photo"><img src="img/reason-1.jpg" alt="そば屋の店主に、担当者がノートパソコンを見せながら話を聞いている" loading="lazy"></div>
         <div class="n">01</div>
         <h3>文章づくりから、<br>まるごとおまかせ</h3>
         <p>ヒアリングフォームの回答をもとに、ページの構成と文章をこちらで用意します。パソコンが苦手な方でも、確認して「OK」と返すだけです。</p>
       </div>
       <div class="reason">
-        <div class="ill" aria-hidden="true"><svg width="120" height="70" viewBox="0 0 120 70" fill="none"><rect x="30" y="6" width="34" height="58" rx="7" fill="#fff" stroke="#E7DFD4"/><rect x="36" y="16" width="22" height="5" rx="2" fill="#E7DFD4"/><rect x="36" y="26" width="16" height="5" rx="2" fill="#06C755"/><rect x="44" y="36" width="14" height="5" rx="2" fill="#E7DFD4"/><text x="72" y="32" font-family="Inter,sans-serif" font-weight="800" font-size="20" fill="#C4452B">×5</text><text x="72" y="48" font-size="10" fill="#8D847C">回/月</text></svg></div>
+        <div class="ill photo"><img src="img/reason-2.jpg" alt="花屋の店主が、スマートフォンのLINEで修正をお願いしている" loading="lazy"></div>
         <div class="n">02</div>
         <h3>修正・更新は、<br>LINEで頼むだけ</h3>
         <p>メニューの値段、営業日の変更、写真の差し替え。月5回まで、LINEやメールで送っていただければこちらで直します。</p>
       </div>
       <div class="reason">
-        <div class="ill" aria-hidden="true"><svg width="120" height="70" viewBox="0 0 120 70" fill="none"><rect x="10" y="10" width="62" height="14" rx="7" fill="#fff" stroke="#E7DFD4"/><circle cx="20" cy="17" r="3" stroke="#8D847C" stroke-width="1.5"/><rect x="10" y="30" width="62" height="30" rx="6" fill="#fff" stroke="#E7DFD4"/><path d="M30 50c0-6 6-12 6-12s6 6 6 12a6 6 0 0 1-12 0z" fill="#C4452B" transform="translate(-6 -6)"/><rect x="42" y="38" width="22" height="4" rx="2" fill="#E7DFD4"/><rect x="42" y="46" width="16" height="4" rx="2" fill="#E7DFD4"/><path d="M84 46l8-10 8 6 10-16" stroke="#2F7A55" stroke-width="2.5" fill="none"/></svg></div>
+        <div class="ill photo"><img src="img/reason-3.jpg" alt="タブレットに地図アプリと右肩上がりのグラフが表示されている" loading="lazy"></div>
         <div class="n">03</div>
         <h3>検索・マップ・AI検索での<br>見え方を毎月見直す</h3>
         <p>Google検索、Googleマップ、ChatGPTなどのAI検索で、お店がどう表示されているかを毎月確認し、直すところを直します。</p>
@@ -571,6 +578,7 @@ footer{background:#25404B;color:#CFDCE2}
 <section class="sec-soft" id="flow" style="scroll-margin-top:70px">
   <div class="wrap">
     <div class="sh"><span class="kicker">公開までの流れ</span><h2>お申し込みから、<em>2〜4週間</em>で公開</h2></div>
+    <figure class="flow-photo"><img src="img/flow.jpg" alt="雑貨店の店主と制作担当が、できあがったホームページを一緒に見て笑っている" loading="lazy"></figure>
     <ol class="flow">
       <li><b>プランを選ぶ</b><p>上の4つの質問に答えると、合うプランがわかります。</p><span class="when">30秒</span></li>
       <li><b>カードで申し込む</b><p>Stripeの安全な決済画面で、初回分をお支払いいただきます。</p><span class="when">3分</span></li>
@@ -712,6 +720,6 @@ footer{background:#25404B;color:#CFDCE2}
   show(1);
 })();
 </script>
-<script src="hp-options.js?v=2"></script>
+<script src="hp-options.js?v=3"></script>
 </body>
 </html>
