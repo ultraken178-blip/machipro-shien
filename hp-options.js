@@ -24,6 +24,13 @@
     '.hpo-o b{display:block;font-size:15.5px}' +
     '.hpo-o span{display:block;font-size:13px;color:#555}' +
     '.hpo-o em{font-style:normal;color:#E2553F;font-weight:700;white-space:nowrap}' +
+    '.hpo-code{margin:4px 0 12px}' +
+    '.hpo-code label{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px}' +
+    '.hpo-code label small{font-weight:500;color:#7A8790;font-size:12.5px;margin-left:4px}' +
+    '.hpo-code input{width:100%;box-sizing:border-box;border:2px solid #DCE4EA;border-radius:10px;padding:12px 14px;font:inherit;font-size:16px;letter-spacing:.06em}' +
+    '.hpo-code input:focus{outline:none;border-color:#2E9FBA}' +
+    '.hpo-code p{margin:6px 0 0;font-size:12.5px;color:#555;line-height:1.6}' +
+    '.hpo-code p b{color:#E2553F}' +
     '.hpo-sum{margin:6px 0 0;background:#F1F5F8;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.8}' +
     '.hpo-sum div{display:flex;justify-content:space-between;gap:10px}' +
     '.hpo-sum .tot{border-top:1px solid #DCE4EA;margin-top:6px;padding-top:6px;font-weight:700;font-size:16px}' +
@@ -46,7 +53,10 @@
         '<div class="hpo-b">' +
           '<h4>ご希望のオプションにチェックを入れてください（なしでもOK）</h4>' +
           '<label class="hpo-o"><input type="checkbox" id="hpo-video"><div><b>動画の掲載　<em>＋5,000円</em></b><span>お店や商品の動画をホームページに載せます（初回のみ）</span></div></label>' +
-          '<label class="hpo-o"><input type="checkbox" id="hpo-shoot"><div><b>スタッフによる現地撮影　<em>1回 20,000円＋交通費</em></b><span>撮影の日程は担当からご相談します。料金は撮影後に請求書でお支払い（いまのカード払いには含まれません）</span></div></label>' +
+          '<label class="hpo-o"><input type="checkbox" id="hpo-shoot"><div><b>スタッフによる現地撮影　<em>1回 20,000円＋交通費実費</em></b><span>撮影の日程は担当からご相談します。料金は撮影後に請求書でお支払い（いまのカード払いには含まれません）</span></div></label>' +
+          '<div class="hpo-code"><label for="hpo-code">特典コード<small>（お持ちの方のみ）</small></label>' +
+            '<input type="text" id="hpo-code" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="例：ABC123">' +
+            '<p id="hpo-code-note">正しいコードなら、次の画面で<b>初期費用5,000円が0円</b>になります。</p></div>' +
           '<div class="hpo-sum" id="hpo-sum"></div>' +
         '</div>' +
         '<div class="hpo-f"><button type="button" class="hpo-go" id="hpo-go">カードのお支払いへ進む →</button>' +
@@ -57,19 +67,24 @@
     back.addEventListener('click', function (e) { if (e.target === back || e.target.closest('.hpo-x')) close(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !back.hidden) close(); });
     back.querySelector('#hpo-video').addEventListener('change', sum);
+    back.querySelector('#hpo-code').addEventListener('input', sum);
     back.querySelector('#hpo-go').addEventListener('click', go);
   }
 
   function sum() {
     var p = PLANS[cur.plan], v = back.querySelector('#hpo-video').checked;
-    var first = SETUP + p.month + (v ? VIDEO : 0);
+    var first = (hasCode() ? 0 : SETUP) + p.month + (v ? VIDEO : 0);
     back.querySelector('#hpo-sum').innerHTML =
       '<div><span>月額（' + p.name.replace(/（.*/, '') + '）</span><span>' + yen(p.month) + '円</span></div>' +
       '<div><span>初期費用（初回のみ）</span><span>' + yen(SETUP) + '円</span></div>' +
+      (hasCode() ? '<div style="color:#21839A"><span>特典コード（次の画面で反映）</span><span>−' + yen(SETUP) + '円</span></div>' : '') +
       (v ? '<div><span>動画の掲載（初回のみ）</span><span>' + yen(VIDEO) + '円</span></div>' : '') +
       '<div class="tot"><span>初回のお支払い（税込）</span><span><b>' + yen(first) + '</b>円</span></div>' +
       '<div style="color:#555;font-size:13px"><span>2か月目から</span><span>毎月 ' + yen(p.month) + '円</span></div>';
   }
+
+  function code() { return back.querySelector('#hpo-code').value.trim().replace(/[\uFF01-\uFF5E]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); }).replace(/[^0-9A-Za-z_-]/g, ''); }
+  function hasCode() { return code().length > 0; }
 
   function open(plan, opts) {
     if (!back) build();
@@ -77,6 +92,7 @@
     back.querySelector('#hpo-title').textContent = 'ホームページ ' + PLANS[plan].name;
     back.querySelector('#hpo-video').checked = !!(opts && opts.video);
     back.querySelector('#hpo-shoot').checked = false;
+    back.querySelector('#hpo-code').value = '';
     sum();
     back.hidden = false;
     document.documentElement.style.overflow = 'hidden';
@@ -89,7 +105,9 @@
     var v = back.querySelector('#hpo-video').checked, s = back.querySelector('#hpo-shoot').checked;
     // 選んだ内容は Stripe の記録（client_reference_id：英数字・-・_ のみ）に添えて担当に届ける
     var ref = [cur.ref.replace(/_?video-(yes|no)/, ''), 'plan-' + cur.plan, 'video-' + (v ? 'yes' : 'no'), 'shoot-' + (s ? 'yes' : 'no')].filter(Boolean).join('_').slice(0, 200);
-    location.href = (v ? p.payVideo : p.pay) + '?client_reference_id=' + encodeURIComponent(ref);
+    var url = (v ? p.payVideo : p.pay) + '?client_reference_id=' + encodeURIComponent(ref);
+    if (hasCode()) url += '&prefilled_promo_code=' + encodeURIComponent(code());  // Stripeの決済画面にコードを入れた状態で開く
+    location.href = url;
   }
 
   window.HPOptions = { open: open };
