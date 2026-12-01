@@ -218,3 +218,26 @@ header.site nav a{white-space:nowrap}
 @media (max-width:1080px){.grid.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){.grid.grid4{grid-template-columns:1fr}}
 .grid.grid4 .btn{font-size:14px;padding-left:10px;padding-right:10px;white-space:nowrap}
+
+/* 全サービス丸っとプラン */
+.bundle-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;margin:28px 0 0;padding:14px 18px;border-radius:12px;background:#1F4A63;color:#fff;text-decoration:none;font-size:14.5px;line-height:1.6;text-align:center}
+.bundle-bar b{color:#FFD86B;font-size:16px}
+.bundle-bar em{font-style:normal;font-weight:700;font-size:17px}
+.bundle-bar:hover{background:#173A4E}
+.svc.bundle::before{background:#EAF2F6 !important}
+.bundle-card{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:0;margin-top:36px;background:#fff;border-radius:14px;box-shadow:var(--shadow);overflow:hidden;border:2px solid #1F4A63}
+.bundle-price{background:#1F4A63;color:#fff;padding:28px 24px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.bundle-price .lbl{font-size:13px;color:#CFE3EC}
+.bundle-price .price{font-size:48px;color:#fff}
+.bundle-price .price small{color:#CFE3EC}
+.bundle-price .save{margin:14px 0 0;font-size:13.5px;line-height:1.6;color:#fff}
+.bundle-price .save b{display:block;color:#FFD86B;font-size:22px}
+.bundle-price .save small{display:block;color:#CFE3EC;font-size:12px}
+.bundle-body{padding:24px clamp(18px,3vw,32px);min-width:0}
+.bundle-body h3{font-size:17px;color:#1F4A63;margin-bottom:10px}
+.bundle-tbl{min-width:0}
+table.opt.bundle-tbl tr:first-child th{background:#1F4A63}
+.bundle-tbl td,.bundle-tbl th{padding:10px 12px}
+.bundle-terms{margin:14px 0 18px;padding-left:1.2em;font-size:14px;color:var(--sub)}
+.bundle-terms b{color:var(--ink)}
+@media (max-width:760px){.bundle-card{grid-template-columns:1fr}.bundle-body .btn{width:100%}}
