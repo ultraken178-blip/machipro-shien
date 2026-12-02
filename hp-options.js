@@ -5,7 +5,9 @@
     standard: { name: 'スタンダード（2〜6ページ）', month: 16000, pay: 'https://buy.stripe.com/5kQ28t86W02O16td9DbQY02', payVideo: 'https://buy.stripe.com/00w4gBgDs3f0bL7fhLbQY08' },
     advance:  { name: 'アドバンス（7〜12ページ）',  month: 21000, pay: 'https://buy.stripe.com/bJe00l1IycPA9CZ2uZbQY03', payVideo: 'https://buy.stripe.com/7sY4gBgDs4j402p2uZbQY09' }
   };
-  var SETUP = 5000, VIDEO = 5000;
+  var SETUP = 5000, VIDEO = 5000, SHOOT = 20000;
+  // 有効な特典コードの確認用（Stripe用コードをさらにSHA-256したもの。合言葉そのものは書かない）
+  var CODE_OK = 'd6715f456ce4afa69e3db4398a8c65eebf0e82f588f1112ef062e18d80d45c60';
   var yen = function (n) { return n.toLocaleString('ja-JP'); };
 
   var css = '' +
@@ -35,12 +37,18 @@
     '.hpo-sum div{display:flex;justify-content:space-between;gap:10px}' +
     '.hpo-sum .tot{border-top:1px solid #DCE4EA;margin-top:6px;padding-top:6px;font-weight:700;font-size:16px}' +
     '.hpo-sum .tot b{color:#E2553F;font-size:20px}' +
+    '.hpo-sum s{color:#7A8790;margin-right:6px}' +
+    '.hpo-sum .ok{color:#21839A;font-weight:700}' +
+    '.hpo-sum .later{border-top:1px dashed #DCE4EA;margin-top:6px;padding-top:6px;color:#555;font-size:13px}' +
+    '.hpo-code .msg{font-weight:700}' +
+    '.hpo-code .msg.ok{color:#21839A}' +
+    '.hpo-code .msg.ng{color:#E2553F}' +
     '.hpo-f{padding:14px 22px 20px}' +
     '.hpo-go{display:block;width:100%;border:0;border-radius:999px;background:#2E9FBA;color:#fff;font-family:inherit;font-weight:700;font-size:16.5px;line-height:1;padding:17px 10px;cursor:pointer;box-shadow:0 3px 0 #21839A}' +
     '.hpo-go:hover{background:#21839A}' +
     '.hpo-note{margin:10px 0 0;font-size:12px;color:#7A8790;text-align:center;line-height:1.6}';
 
-  var back, box, cur = null;
+  var back, box, cur = null, codeState = '', codeSeq = 0;
 
   function build() {
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -56,7 +64,7 @@
           '<label class="hpo-o"><input type="checkbox" id="hpo-shoot"><div><b>スタッフによる現地撮影　<em>1回 20,000円＋交通費実費</em></b><span>撮影の日程は担当からご相談します。料金は撮影後に請求書でお支払い（いまのカード払いには含まれません）</span></div></label>' +
           '<div class="hpo-code"><label for="hpo-code">特典コード<small>（お持ちの方のみ）</small></label>' +
             '<input type="text" id="hpo-code" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="">' +
-            '</div>' +
+            '<p class="msg" id="hpo-msg" hidden></p></div>' +
           '<div class="hpo-sum" id="hpo-sum"></div>' +
         '</div>' +
         '<div class="hpo-f"><button type="button" class="hpo-go" id="hpo-go">カードのお支払いへ進む →</button>' +
@@ -67,18 +75,23 @@
     back.addEventListener('click', function (e) { if (e.target === back || e.target.closest('.hpo-x')) close(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !back.hidden) close(); });
     back.querySelector('#hpo-video').addEventListener('change', sum);
+    back.querySelector('#hpo-shoot').addEventListener('change', sum);
+    back.querySelector('#hpo-code').addEventListener('input', checkCode);
     back.querySelector('#hpo-go').addEventListener('click', go);
   }
 
   function sum() {
-    var p = PLANS[cur.plan], v = back.querySelector('#hpo-video').checked;
-    var first = SETUP + p.month + (v ? VIDEO : 0);
+    var p = PLANS[cur.plan], v = back.querySelector('#hpo-video').checked, sh = back.querySelector('#hpo-shoot').checked;
+    var ok = codeState === 'ok', setup = ok ? 0 : SETUP;
+    var first = setup + p.month + (v ? VIDEO : 0);
     back.querySelector('#hpo-sum').innerHTML =
       '<div><span>月額（' + p.name.replace(/（.*/, '') + '）</span><span>' + yen(p.month) + '円</span></div>' +
-      '<div><span>初期費用（初回のみ）</span><span>' + yen(SETUP) + '円</span></div>' +
+      '<div><span>初期費用（初回のみ）' + (ok ? '<span class="ok">　特典適用</span>' : '') + '</span><span>' +
+        (ok ? '<s>' + yen(SETUP) + '円</s>0円' : yen(SETUP) + '円') + '</span></div>' +
       (v ? '<div><span>動画の掲載（初回のみ）</span><span>' + yen(VIDEO) + '円</span></div>' : '') +
       '<div class="tot"><span>初回のお支払い（税込）</span><span><b>' + yen(first) + '</b>円</span></div>' +
-      '<div style="color:#555;font-size:13px"><span>2か月目から</span><span>毎月 ' + yen(p.month) + '円</span></div>';
+      '<div style="color:#555;font-size:13px"><span>2か月目から</span><span>毎月 ' + yen(p.month) + '円</span></div>' +
+      (sh ? '<div class="later"><span>現地撮影（撮影後に請求書でお支払い）</span><span>' + yen(SHOOT) + '円＋交通費</span></div>' : '');
   }
 
   // 特典コード：入力された言葉を整えてから、Stripe用のコード（MP＋ハッシュ10桁）に変える。
@@ -94,6 +107,23 @@
     }).catch(function () { return ''; });
   }
 
+  // 入力中の特典コードを確かめて、金額欄に反映する
+  function checkCode() {
+    var seq = ++codeSeq, w = word(), msg = back.querySelector('#hpo-msg');
+    if (!w) { codeState = ''; msg.hidden = true; sum(); return; }
+    stripeCode(w).then(function (c) {
+      return c ? crypto.subtle.digest('SHA-256', new TextEncoder().encode(c)) : null;
+    }).then(function (buf) {
+      if (seq !== codeSeq) return;  // 入力が進んでいたら古い結果は捨てる
+      var h = buf ? Array.prototype.map.call(new Uint8Array(buf), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('') : '';
+      codeState = h === CODE_OK ? 'ok' : 'ng';
+      msg.hidden = false;
+      msg.className = 'msg ' + codeState;
+      msg.textContent = codeState === 'ok' ? '特典コードを確認しました。初期費用が0円になります。' : 'このコードは使えません。もう一度ご確認ください。';
+      sum();
+    }).catch(function () {});
+  }
+
   function open(plan, opts) {
     if (!back) build();
     cur = { plan: plan, ref: (opts && opts.ref) || '' };
@@ -101,6 +131,8 @@
     back.querySelector('#hpo-video').checked = !!(opts && opts.video);
     back.querySelector('#hpo-shoot').checked = false;
     back.querySelector('#hpo-code').value = '';
+    codeState = ''; codeSeq++;
+    back.querySelector('#hpo-msg').hidden = true;
     sum();
     back.hidden = false;
     document.documentElement.style.overflow = 'hidden';
@@ -115,7 +147,7 @@
     var ref = [cur.ref.replace(/_?video-(yes|no)/, ''), 'plan-' + cur.plan, 'video-' + (v ? 'yes' : 'no'), 'shoot-' + (s ? 'yes' : 'no')].filter(Boolean).join('_').slice(0, 200);
     var url = (v ? p.payVideo : p.pay) + '?client_reference_id=' + encodeURIComponent(ref);
     stripeCode(word()).then(function (c) {
-      if (c) url += '&prefilled_promo_code=' + encodeURIComponent(c);  // Stripeの決済画面にコードを入れた状態で開く
+      if (c && codeState !== 'ng') url += '&prefilled_promo_code=' + encodeURIComponent(c);  // Stripeの決済画面にコードを入れた状態で開く
       location.href = url;
     });
   }
