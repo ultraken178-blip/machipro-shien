@@ -427,3 +427,8 @@ details.more>.table-scroll{padding:0 12px 12px}
 .ind-static-h{display:none}
 .crumb{font-size:12.5px;color:var(--sub);margin:18px 0 0}
 #sns-apply,.line-box{scroll-margin-top:72px}
+.plan .was{margin:10px 0 -4px;font-size:15px;color:var(--mute);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.plan .was s{font-family:var(--f-en);font-size:20px}
+.plan .was em{font-style:normal;font-weight:900;color:#fff;background:var(--hot);border-radius:6px;padding:0 8px;font-size:14px}
+.plan .hot-badge{background:var(--hot)}
+.plan:has(.was) .price{color:var(--hot)}
