@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://apply.machi-pro.tokyo/sitemap.xml

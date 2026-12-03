@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>出品のお申し込み｜しずおか作り手市場｜まちプロ支援サービス</title>
+<meta name="description" content="静岡県内の生産者・事業者向け、ネット販売「しずおか作り手市場」への出品申し込みフォーム。FREE（月0円）・STANDARD・PREMIUMから選べます。">
+<meta property="og:image" content="https://apply.machi-pro.tokyo/img/og-top.jpg">
+<meta property="og:url" content="https://apply.machi-pro.tokyo/ec-apply.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="canonical" href="https://apply.machi-pro.tokyo/ec-apply.html">
+<link rel="stylesheet" href="style.css?v=20261203d">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="index.html">まちプロ支援サービス</a>
+  <nav><a href="index.html#ec">出品プランの内容</a><a href="index.html#plans">ほかのサービス</a><a href="index.html#faq">よくある質問</a></nav>
+  <a class="hdr-shindan" href="index.html#check" data-ev="cta_check_header"><span class="ic" aria-hidden="true">✓</span><span class="lg">5問・1分</span><b class="full">無料の集客・業務診断</b><b class="short">無料診断</b><span class="ar" aria-hidden="true">→</span></a>
+</div></header>
+
+<main class="wrap">
+  <p class="crumb"><a href="index.html">まちプロ支援サービス</a> ＞ <a href="index.html#ec">しずおか作り手市場 出品プラン</a> ＞ お申し込み</p>
+  <!-- FREEプランの申し込み・写真の送付 -->
+  <section class="svc" id="early">
+    <h2>出品のお申し込み（しずおか作り手市場）</h2>
+    <p class="lead">プランを選んで、必要事項を入力してください。STANDARD・PREMIUMは、送信のあとにカードのお支払い画面へ進みます。2営業日以内に担当からご連絡します。</p>
+    <!-- data-endpoint：Apps Script をデプロイしたURL（gas/設定手順.md）。空のままだと送信せず試作の案内を出す -->
+    <form class="doc form" id="early-form" data-endpoint="https://script.google.com/macros/s/AKfycbxg6iNWFrZCdZdwyvbJ46pFObkCMlNFdLEjkuC2Zvzq2sGRwvyRjoOYv5K5_EEY5Y0f7g/exec">
+      <p><label>お申し込みの内容<br>
+        <select name="kind">
+          <option value="EC出品 FREE">FREE（月0円・販売手数料15%）</option><option value="EC出品 STANDARD" selected>STANDARD（月3,000円・販売手数料10%）</option><option value="EC出品 PREMIUM">PREMIUM（月8,000円・販売手数料7%）</option>
+        </select></label></p>
+      <p><label>会社名・屋号<br><input required name="company"></label></p>
+      <p><label>お名前<br><input required name="name"></label></p>
+      <p><label>メールアドレス<br><input required type="email" name="email"></label></p>
+      <p><label>電話番号<br><input name="tel" type="tel"></label></p>
+      <fieldset class="bankset"><legend>売上の振込先（毎月の売上をお振り込みする口座）</legend>
+        <p><label>銀行名<br><input required name="bank" placeholder="例：静岡銀行"></label></p>
+        <p><label>支店名<br><input required name="branch" placeholder="例：三島支店"></label></p>
+        <p><label>口座の種別<br><select name="acctType"><option>普通</option><option>当座</option></select></label></p>
+        <p><label>口座番号（7桁）<br><input required name="acctNo" inputmode="numeric" pattern="[0-9０-９]{7}" maxlength="7" autocomplete="off"></label></p>
+        <p><label>口座名義（カナ）<br><input required name="holder" placeholder="例：カ）マチノプロデューサーズ" autocomplete="off"></label></p>
+        <p class="meta" style="margin:0">口座番号は、売上のお振り込みにだけ使います。通知メールには全桁を載せず、担当者だけが見られる一覧に保存します。</p>
+      </fieldset>
+            <p><label>出品したい商品名（複数ある場合は改行で）<br><textarea name="items" rows="3"></textarea></label></p>
+      <div class="photo-field">
+        <label for="ec-photos" style="font-weight:600">出品したい商品の画像（任意）</label>
+        <p class="meta" style="margin:0">JPG・PNG・HEICなど／10枚まで・1枚10MBまで。スマホのカメラロールから選べます。</p>
+        <label class="btn ghost pick" for="ec-photos">＋ 画像を選ぶ</label>
+        <input type="file" id="ec-photos" accept="image/*" multiple class="vh">
+        <div class="thumbs" id="ec-thumbs"></div>
+        <p class="meta" id="ec-photo-note" aria-live="polite" style="margin:0"></p>
+      </div>
+      <p><label>ひとこと（お店のURL・ご質問など）<br><textarea name="msg" rows="4"></textarea></label></p>
+      <p style="font-size:14px"><label><input type="checkbox" name="agree" required> <a href="terms.html">利用規約</a>と<a href="privacy.html">プライバシーポリシー</a>に同意します</label></p>
+      <p class="vh" aria-hidden="true"><label>空欄のままにしてください<input name="website" tabindex="-1" autocomplete="off"></label></p>
+      <button class="btn" type="submit">申し込みを送る</button>
+      <p class="form-msg" id="form-msg" hidden></p>
+    </form>
+  </section>
+</main>
+<footer class="site"><div class="wrap">
+  <p><a href="tokushoho.html">特定商取引法に基づく表記</a><a href="terms.html">利用規約</a><a href="privacy.html">プライバシーポリシー</a></p>
+  <p>株式会社まちのプロデューサーズ　静岡県三島市大社町18-52 LtG Startup Studio</p>
+  <p class="photo-note">掲載している写真はイメージです。</p>
+</div></footer>
+<script>
+(function(){
+  var cp=document.querySelectorAll('[data-copy]');
+  cp.forEach(function(b){b.addEventListener('click',function(){
+    var el=document.getElementById(b.getAttribute('data-copy')),t=el.textContent;
+    var done=function(){b.textContent='コピーしました';setTimeout(function(){b.textContent='コピー';},1600);};
+    var sel=function(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);};
+    try{navigator.clipboard.writeText(t).then(done,sel);}catch(e){sel();}
+  });});
+  var inp=document.getElementById('ec-photos'),box=document.getElementById('ec-thumbs'),note=document.getElementById('ec-photo-note');
+  if(inp){
+    var files=[],MAX=10,MB=10;
+    var render=function(){
+      box.textContent='';
+      files.forEach(function(f,i){
+        var d=document.createElement('div');d.className='thumb';
+        var img=document.createElement('img');img.alt=f.name;img.src=URL.createObjectURL(f);img.onload=function(){URL.revokeObjectURL(img.src);};
+        var x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label',f.name+' を外す');
+        x.addEventListener('click',function(){files.splice(i,1);render();});
+        d.appendChild(img);d.appendChild(x);box.appendChild(d);
+      });
+      if(!note.dataset.warn)note.textContent=files.length?files.length+'枚を選択中（あと'+(MAX-files.length)+'枚）':'';
+      note.dataset.warn='';
+    };
+    inp.addEventListener('change',function(){
+      var skipped=[];
+      Array.prototype.forEach.call(inp.files,function(f){
+        if(!/^image\//.test(f.type)&&!/\.(heic|heif)$/i.test(f.name)){skipped.push(f.name+'（画像ではありません）');return;}
+        if(f.size>MB*1024*1024){skipped.push(f.name+'（'+MB+'MBを超えています）');return;}
+        if(files.length>=MAX){skipped.push(f.name+'（'+MAX+'枚を超えています）');return;}
+        files.push(f);
+      });
+      inp.value='';
+      if(skipped.length){note.dataset.warn='1';note.textContent='追加できなかった画像：'+skipped.join('、');}
+      render();
+    });
+  }
+  var f=document.getElementById('early-form');
+  if(f){
+    var msgEl=document.getElementById('form-msg'),btn=f.querySelector('button[type=submit]');
+    var setBtn=function(){btn.textContent=/STANDARD|PREMIUM/.test(f.elements.kind.value)?'申し込んで、カードのお支払いへ進む':'申し込みを送る';};f.elements.kind.addEventListener('change',setBtn);setBtn();
+    var say=function(t,bad){msgEl.textContent=t;msgEl.style.color=bad?'#B3261E':'';msgEl.hidden=false;};
+    // 画像を長い辺2000pxまでのJPEGに縮小してから送る（ブラウザで読めない形式はそのまま）
+    var shrink=function(file){return new Promise(function(res){
+      var url=URL.createObjectURL(file),img=new Image();
+      img.onload=function(){
+        var M=2000,w=img.naturalWidth,h=img.naturalHeight,k=Math.min(1,M/Math.max(w,h));
+        var c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));
+        var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(function(b){res(b?{blob:b,name:file.name.replace(/\.[^.]*$/,'')+'.jpg',type:'image/jpeg'}:{blob:file,name:file.name,type:file.type});},'image/jpeg',0.85);
+      };
+      img.onerror=function(){URL.revokeObjectURL(url);res({blob:file,name:file.name,type:(file.type||(/\.heif$/i.test(file.name)?'image/heif':'image/heic')).toLowerCase()});};
+      img.src=url;
+    });};
+    var b64=function(blob){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(',')[1]||'');};r.onerror=rej;r.readAsDataURL(blob);});};
+    var sending=false;
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(sending||!f.reportValidity())return;
+      var ep=f.getAttribute('data-endpoint');
+      if(!ep){say('試作のため、送信先はまだつながっていません。本番では、この内容と画像'+(files.length?'（'+files.length+'枚）':'')+'がGoogleドライブに保存され、担当に届きます。');return;}
+      var el=f.elements,label=btn.textContent;
+      sending=true;btn.disabled=true;btn.textContent='送信中…';say('送信しています。画像が多いと少し時間がかかります。');
+      Promise.all(files.map(function(x){return shrink(x).then(function(o){
+        if(o.blob.size>8*1024*1024){var er=new Error('「'+x.name+'」が大きすぎて送れません。JPEGで保存し直すか、外してください。');er.user=true;throw er;}
+        return b64(o.blob).then(function(d){return {name:o.name,type:o.type,data:d};});
+      });})).then(function(photos){
+        return fetch(ep,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({
+          kind:el.kind.value,company:el.company.value,name:el.name.value,email:el.email.value,tel:el.tel.value,
+          items:el.items.value,msg:el.msg.value,agree:el.agree.checked,website:el.website.value,photos:photos,
+          bank:el.bank.value,branch:el.branch.value,acctType:el.acctType.value,acctNo:el.acctNo.value,holder:el.holder.value})});
+      }).then(function(r){return r.json();}).then(function(j){
+        if(!j.ok){var er=new Error(j.error||'送信に失敗しました。');er.user=true;throw er;}
+        var pay={'EC出品 STANDARD':'https://buy.stripe.com/aFa6oJ1IycPAdTf2uZbQY05','EC出品 PREMIUM':'https://buy.stripe.com/aFadRbevk5n82ax8TnbQY06'}[el.kind.value],mail=el.email.value;
+        f.reset();files.length=0;render();
+        if(pay){say('お申し込みを受け付けました（受付番号 '+j.id+'）。続けて、カードのお支払い画面へ移ります…');setTimeout(function(){location.href=pay+'?prefilled_email='+encodeURIComponent(mail)+'&client_reference_id='+String(j.id).replace(/[^A-Za-z0-9_-]/g,'_');},1200);return;}
+        say('お申し込みを受け付けました（受付番号 '+j.id+'）。2営業日以内に担当からご連絡します。');
+      }).catch(function(err){
+        say(err&&err.user?err.message:'送信できませんでした。通信状況を確かめて、もう一度お試しください。',true);
+      }).then(function(){sending=false;btn.disabled=false;btn.textContent=label;});
+    });
+  }
+})();
+</script>
+</body>
+</html>

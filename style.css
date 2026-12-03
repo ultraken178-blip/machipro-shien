@@ -400,3 +400,30 @@ table.opt.mon-tbl td:last-child,table.opt.mon-tbl th:last-child{text-align:left;
   footer.site{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 }
 .offer > p.offer-note{font-size:14px;color:var(--sub);background:var(--hot-soft);border-radius:8px;padding:10px 14px;margin-top:4px}
+
+/* ===== 2026-12 短縮：料金タブ・折りたたみ・出品ページ ===== */
+.ptabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:24px 0 4px}
+.ptabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:64px;padding:10px 8px;border-radius:10px;background:#fff;border:2px solid var(--main);color:var(--main-d);text-decoration:none;line-height:1.35;transition:background .15s,color .15s}
+.ptabs a b{font-size:14.5px}
+.ptabs a small{font-size:11.5px;color:var(--sub);margin-top:3px;font-weight:500}
+.ptabs a:hover{background:var(--main-soft,#eef5f3)}
+.js-tabs .ptabs a[aria-selected="true"]{background:var(--main);color:#fff}
+.js-tabs .ptabs a[aria-selected="true"] small{color:rgba(255,255,255,.88)}
+.js-tabs .ppanel.is-off{display:none}
+.js-tabs .ppanel{padding-top:28px}
+.ptab-back{display:block;text-align:center;margin:26px auto 0;font-size:14px;font-weight:700}
+html:not(.js-tabs) .ptab-back{display:none}
+@media (max-width:700px){
+  .ptabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .ptabs a:first-child{grid-column:1/-1}
+  .ptabs a{min-height:58px}
+}
+details.more{margin:18px 0 0;border:1px solid var(--line,#e3e3e3);border-radius:10px;background:#fff}
+details.more>summary{cursor:pointer;padding:14px 16px;font-weight:700;color:var(--main-d);list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"＋";float:right}
+details.more[open]>summary::after{content:"－"}
+details.more>.table-scroll{padding:0 12px 12px}
+.ind-static-h{display:none}
+.crumb{font-size:12.5px;color:var(--sub);margin:18px 0 0}
+#sns-apply,.line-box{scroll-margin-top:72px}
