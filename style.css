@@ -457,3 +457,14 @@ details.more>.table-scroll{padding:0 12px 12px}
 }
 /* 写真が読み込めないときに説明文（alt）を表示しない */
 img{color:transparent;font-size:0}
+/* 特典コード */
+.promo{margin:16px 0 0;padding:14px 16px;border:1px dashed var(--main);border-radius:10px;background:#fff}
+.promo label{display:block;font-size:13.5px;font-weight:700;color:var(--main-d);margin-bottom:6px}
+.promo-row{display:flex;gap:8px;flex-wrap:wrap}
+.promo-row input{flex:1 1 180px;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid #cfd8dc;border-radius:8px}
+.promo-row input:focus{outline:none;border-color:var(--main);box-shadow:0 0 0 3px var(--main-soft)}
+.promo-row .btn{flex:none;margin:0}
+.promo-msg{margin:8px 0 0;font-size:13.5px}
+.promo-msg.ok{color:var(--main-d)}
+.promo-msg.bad{color:#B3261E}
+.promo-go{margin:10px 0 0}
