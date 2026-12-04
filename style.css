@@ -432,3 +432,26 @@ details.more>.table-scroll{padding:0 12px 12px}
 .plan .was em{font-style:normal;font-weight:900;color:#fff;background:var(--hot);border-radius:6px;padding:0 8px;font-size:14px}
 .plan .hot-badge{background:var(--hot)}
 .plan:has(.was) .price{color:var(--hot)}
+/* 料金の選び方をわかりやすく */
+.ptabs-guide{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;margin:18px 0 0;font-size:13.5px;font-weight:700;color:var(--main-d)}
+.ptabs-guide b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--main);color:#fff;font-size:12px;margin-right:6px;font-family:var(--f-en)}
+.ptabs-guide .ar{color:var(--mute)}
+.ptabs a{position:relative;justify-content:flex-start;padding:16px 10px 14px;min-height:118px;gap:2px}
+.ptabs a .want{font-size:15px;line-height:1.45;color:var(--ink,#222)}
+.ptabs a .nm{font-size:12px;color:var(--main-d);font-weight:700;margin-top:6px}
+.ptabs a small{margin-top:1px}
+.ptabs a .tag{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--hot);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 10px;white-space:nowrap}
+.ptabs a .cur{display:none}
+.js-tabs .ptabs a[aria-selected="true"]{background:var(--main);border-color:var(--main);box-shadow:0 6px 16px rgba(46,159,186,.28)}
+.js-tabs .ptabs a[aria-selected="true"] .want,.js-tabs .ptabs a[aria-selected="true"] .nm{color:#fff}
+.js-tabs .ptabs a[aria-selected="true"]::after{content:"";position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);border:10px solid transparent;border-top-color:var(--main);border-bottom:0}
+.js-tabs .ptabs a[aria-selected="true"] .cur{display:block;position:absolute;top:6px;right:8px;font-size:10px;font-weight:700;background:#fff;color:var(--main-d);border-radius:4px;padding:0 5px}
+.js-tabs .ptabs a:not([aria-selected="true"]):hover{border-color:var(--main-d);transform:translateY(-1px)}
+.ptabs-now{text-align:center;margin:18px 0 0;font-size:14px;color:var(--main-d)}
+.ptabs-help{text-align:center;margin:8px 0 0;font-size:13px;color:var(--sub)}
+@media (max-width:700px){
+  .ptabs a{min-height:104px;padding:14px 8px 12px}
+  .ptabs a:first-child{min-height:84px}
+  .ptabs a .want{font-size:14px}
+  .ptabs-guide{font-size:12.5px}
+}

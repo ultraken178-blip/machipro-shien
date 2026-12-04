@@ -32,6 +32,16 @@
       t.setAttribute('aria-selected', String(on));
       t.setAttribute('tabindex', on ? '0' : '-1');
     });
+    var now = document.getElementById('ptabs-now');
+    if (now) {
+      now.hidden = false;
+      now.innerHTML = '';
+      now.appendChild(document.createTextNode('▼ いま表示中：'));
+      var b = document.createElement('b');
+      b.textContent = bar.querySelector('[data-panel="' + id + '"]').getAttribute('data-name');
+      now.appendChild(b);
+      now.appendChild(document.createTextNode(' の内容・料金・お申し込み'));
+    }
   }
   // ページ内リンクの行き先がタブの中なら、先にそのタブを開く
   function panelOf(hash) {
