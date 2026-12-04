@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var CODES = [
-    // 天野呉服店さま：丸っとプラン 月30,000円・初期費用なし
+    // 特典1
     { s: 'MiOZJFe8XjreH8UQrxYccA==', i: '/z2vxyY9f6OlG9r4', c: 'HI5hwrsVHObVFDb0s7dP6FgpqXt+v6GIDo5HZJgWkCmki7aPmUnX3fy6/KnrlWlPjoq16vg5AQ/51F5h9eIqjJxOInLSNuE34JrLf2e4PGuwfBkLk279NNekFw6zdkMfdqQI4Ao=' }
   ];
   var f = document.getElementById('promo');
