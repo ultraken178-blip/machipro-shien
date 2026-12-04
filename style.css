@@ -455,3 +455,5 @@ details.more>.table-scroll{padding:0 12px 12px}
   .ptabs a .want{font-size:14px}
   .ptabs-guide{font-size:12.5px}
 }
+/* 写真が読み込めないときに説明文（alt）を表示しない */
+img{color:transparent;font-size:0}
