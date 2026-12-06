@@ -236,14 +236,22 @@
       box.appendChild(s);
     }
 
-    var msg = 'まちプロの無料診断をしました。\n業種：' + ind.name + '\n困りごと：' + label('pain', ans.pain) + '\n使っているもの：' + label('tools', ans.tools || []) + '\n問い合わせ・予約：' + label('inq', ans.inq) + '\n希望：' + label('scope', ans.scope) + '\n先にやること：' + r.pri.map(function (p) { return p.title; }).join('／') + '\nこの内容で相談したいです。';
+    // 5問ではわからないこと（相談で確かめること）
+    var un = el('div', 'r-unknown'); un.appendChild(el('h4', null, 'この診断では、まだわからないこと'));
+    var uu = el('ul');
+    ['近くの同業店と比べて、どこに差があるか（マップの写真・口コミ・検索の順番など）', '今の数字（マップの表示回数・問い合わせや予約の数など）', 'お店で用意できるもの（写真・権限・作業の時間）'].forEach(function (t) { uu.appendChild(el('li', null, t)); });
+    un.appendChild(uu); un.appendChild(el('p', 'meta', 'ここはご相談のときに一緒に確かめます。全部のサービスを申し込む必要はありません。'));
+    box.appendChild(un);
+
+    var msg = 'まちプロの無料診断をしました。\n業種：' + ind.name + '\n困りごと：' + label('pain', ans.pain) + '\n使っているもの：' + label('tools', ans.tools || []) + '\n問い合わせ・予約：' + label('inq', ans.inq) + '\n希望：' + label('scope', ans.scope) + '\n先にやること：' + r.pri.map(function (p) { return p.title; }).join('／') + '\nこの診断結果を見ながら、30分ほど相談したいです。';
     var cta = el('div', 'r-cta');
-    cta.appendChild(el('p', null, 'この結果をそのままLINEで送ると、近くの同業店と見比べた結果と一緒に、具体的な進め方を無料でご案内します。'));
-    var line = el('a', 'btn line', 'この結果をLINEで送って相談する');
+    cta.appendChild(el('h4', null, 'この診断結果を見ながら、30分の無料相談'));
+    cta.appendChild(el('p', null, '下のボタンで、診断の内容が入ったLINEのメッセージが開きます。そのまま送っていただければ、近くの同業店と見比べた結果と一緒に、進め方を30分ほどでご説明します（相談の日時はLINEで決めます）。連絡先の入力はいりません。'));
+    var line = el('a', 'btn line', 'この結果をLINEで送って30分相談する');
     line.href = 'https://line.me/R/oaMessage/' + LINE_ID + '/?' + encodeURIComponent(msg);
     line.setAttribute('data-ev', 'check_line');
     cta.appendChild(line);
-    var plans = el('a', 'btn ghost', 'サービスと料金を見る'); plans.href = '#plans'; plans.setAttribute('data-ev', 'check_plans');
+    var plans = el('a', 'btn ghost', '相談せずにサービス・料金を見る'); plans.href = '#plans'; plans.setAttribute('data-ev', 'check_plans');
     cta.appendChild(plans);
     box.appendChild(cta);
     box.appendChild(el('p', 'meta', '診断の結果は目安です。お店の状況を伺ったうえで、あらためてご提案します。結果を保証するものではありません。'));

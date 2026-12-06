@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://apply.machi-pro.tokyo/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://apply.machi-pro.tokyo/hp.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://apply.machi-pro.tokyo/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://apply.machi-pro.tokyo/hp.html</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://apply.machi-pro.tokyo/tokushoho.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://apply.machi-pro.tokyo/services/sns/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://apply.machi-pro.tokyo/services/local-search/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://apply.machi-pro.tokyo/industries/restaurant/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://apply.machi-pro.tokyo/industries/stay/</loc><lastmod>2026-12-06</lastmod></url>
 </urlset>
