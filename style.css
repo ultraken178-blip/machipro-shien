@@ -536,3 +536,15 @@ table.opt.before-tbl small{color:var(--sub);font-weight:500}
 .sm-more a{display:block;padding:10px 14px;border-radius:10px;background:var(--bg2);text-decoration:none;color:var(--ink);font-weight:700;font-size:14.5px}
 .sm-more a.sm-line{background:#06C755;color:#fff;text-align:center}
 @media (min-width:1081px){.site-menu{display:none!important}}
+
+/* ヘッダーが、どのスマホの幅でも画面に収まるように（ロゴが縮み、ボタンは縮まない） */
+header.site .wrap{min-width:0}
+header.site .logo{min-width:0;flex:1 1 auto;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.hdr-shindan,.menu-btn{flex:none}
+@media (max-width:560px){
+  header.site .wrap{gap:8px}
+  .hdr-shindan .ar{display:none}
+  .menu-btn .lbl{display:none}
+  .menu-btn{padding:9px}
+}
+@media (max-width:360px){header.site .logo{font-size:13px;letter-spacing:0}header.site .logo::before{width:20px;height:20px}.hdr-shindan b{font-size:13px}}
