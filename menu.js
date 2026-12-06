@@ -8,7 +8,6 @@
   if (!header || !nav) return;
   var top = location.pathname === '/' || /\/index\.html$/.test(location.pathname);
   var base = top ? '' : '/';
-  var LINE = 'https://line.me/R/ti/p/%40397ganyr';
 
   var btn = document.createElement('button');
   btn.type = 'button';
@@ -43,8 +42,7 @@
   html += '<p class="sm-h">ほかに</p><ul class="sm-more">' +
     '<li><a href="' + base + '#plans" data-ev="menu_plans">すべての料金と申し込み</a></li>' +
     '<li><a href="' + base + '#check" data-ev="menu_check">5問の無料診断（名前・連絡先不要）</a></li>' +
-    '<li><a href="' + base + '#faq" data-ev="menu_faq">よくある質問</a></li>' +
-    '<li><a class="sm-line" href="' + LINE + '" data-ev="menu_line">LINEで相談</a></li></ul>';
+    '<li><a href="' + base + '#faq" data-ev="menu_faq">よくある質問</a></li></ul>';
   panel.innerHTML = html;
   header.appendChild(panel);
 
