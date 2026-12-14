@@ -8,7 +8,7 @@
   var SVC = {
     sns: { name: 'SNS Pilot（月11,000円から）', href: '#sns' },
     hp: { name: 'ホームページ制作（制作費0円・月10,000円から）', href: '#hp' },
-    seo: { name: '検索・マップ・AI検索 見直しプラン（月10,000円）', href: '#seo' },
+    seo: { name: '検索・マップ・AI検索 見直しプラン（月10,000円から）', href: '#seo' },
     ec: { name: 'しずおか作り手市場 出品（月0円から）', href: '#ec' },
     marutto: { name: '全サービス丸っとプラン（月34,800円）', href: '#marutto' }
   };
