@@ -6,7 +6,7 @@
   var header = document.querySelector('header.site');
   var nav = header && header.querySelector('nav');
   if (!header || !nav) return;
-  var top = location.pathname === '/' || /\/index\.html$/.test(location.pathname);
+  var top = location.pathname === '/' || location.pathname === '/index.html';
   var base = top ? '' : '/';
 
   var btn = document.createElement('button');
