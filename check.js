@@ -11,7 +11,7 @@
     seo: { name: '検索・マップ・AI検索 見直しプラン（月10,000円から）', href: '#seo' },
     ec: { name: 'しずおか作り手市場 出品（月0円から）', href: '#ec' },
     itdx: { name: 'IT・DXコンサルティング（月50,000円税込・月10時間まで）', href: '#itdx' },
-    marutto: { name: '全サービス丸っとプラン（月34,800円）', href: '#marutto' }
+    marutto: { name: '全サービス丸っと・新しい支援パック（提供予定・正式申込前）', href: '#packs-preview' }
   };
 
   // 業種 → 困りごと（困りごと → やること → 毎月見る数字 → 使うサービス）
@@ -172,7 +172,7 @@
     if (pri.length < 2 && ans.scope === 'talk' && pain !== 'other') add('まずは無料相談で、今の状況を一緒に確かめる', 'いきなり申し込む必要はありません。近くの同業店と見比べた結果をお見せしたうえで、続けるかどうかを決めていただけます。', null);
     if (pri.length < 2) add('毎月同じ数字を測って、変化を確かめる', '始める前の数字を記録しておくと、やったことが効いているかどうかを確かめられます。', ans.scope === 'talk' ? null : 'seo');
 
-    if (ans.scope === 'all' && svc.length >= 2) svc.push('marutto');
+    if (ans.scope === 'all' && svc.length >= 2) svc.unshift('marutto');
     return { pri: pri, svc: svc.slice(0, 3) };
   }
 
