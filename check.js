@@ -11,7 +11,12 @@
     seo: { name: '検索・マップ・AI検索 見直しプラン（月10,000円から）', href: '#seo' },
     ec: { name: 'しずおか作り手市場 出品（月0円から）', href: '#ec' },
     itdx: { name: 'IT・DXコンサルティング（月50,000円税込・月10時間まで）', href: '#itdx' },
-    marutto: { name: '全サービス丸っとプラン（月34,800円）', href: '#marutto' }
+    marutto: { name: '全サービス丸っとプラン（月59,800円税込）', href: '#marutto' },
+    pack_light: { name: '集客ライト（HPライト＋SNS月8本、月19,800円税込）', href: '#pack-light' },
+    pack_sns_report: { name: 'SNSベーシック＋見直しレポート（月29,800円税込）', href: '#pack-sns-report' },
+    pack_report_dx: { name: '見直しレポート＋DXコンサル（月55,000円税込）', href: '#pack-report-dx' },
+    pack_exec_dx: { name: '見直し改善実行＋DXコンサル（月89,800円税込）', href: '#pack-exec-dx' },
+    pack_marutto_dx: { name: '全サービス丸っと＋DXコンサル（月99,800円税込）', href: '#pack-marutto-dx' }
   };
 
   // 業種 → 困りごと（困りごと → やること → 毎月見る数字 → 使うサービス）
@@ -54,6 +59,9 @@
       { v: 'new', t: '新しいお客さんが来ない・増えない' },
       { v: 'time', t: '発信や更新の手間が回らない' },
       { v: 'dx', t: '事務作業の手間を減らしたい・ITやAIを活用したい' },
+      { v: 'dx_growth', t: '業務効率化と集客改善を両方進めたい' },
+      { v: 'hp_sns', t: 'ホームページとSNSで集客を始めたい' },
+      { v: 'sns_search', t: 'SNS発信と検索・マップの見直しを進めたい' },
       { v: 'book', t: '予約・問い合わせが少ない' },
       { v: 'sell', t: 'ネットで商品を売りたい' },
       { v: 'other', t: 'その他・よくわからない' }
@@ -140,6 +148,21 @@
       pri.push({ title: title, why: why });
       if (k && svc.indexOf(k) < 0) svc.push(k);
     }
+    if (pain === 'dx_growth') {
+      add('集客と日々の業務を分けて、優先順位を決める', '集客の課題を把握すると同時に、手入力・転記など減らせる作業を整理します。', null);
+      if (ans.scope === 'all') add('集客・販売・業務効率化をまとめて進める', 'ホームページ、SNS、検索・マップの改善、EC出品とIT・DXコンサルティングをまとめてご相談できます。', 'pack_marutto_dx');
+      else if (ans.scope === 'talk') add('見直しレポートとDXの相談から始める', '今の集客の数字と業務の流れを確認し、必要な改善を相談できます。', 'pack_report_dx');
+      else add('検索・マップの改善実行と業務効率化を進める', '集客施策の実行と日々の手間を減らすIT・DX支援を組み合わせます。', 'pack_exec_dx');
+      add('毎月の作業時間と集客の数字を確認する', '結果と作業負担の変化を見て、改善の優先順位を調整します。', null);
+      return { pri: pri, svc: svc };
+    }
+    if (pain === 'hp_sns' || pain === 'sns_search') {
+      add('集客の入口と発信を整理する', 'お客さんに必要な情報が届きやすいよう、複数の入口をまとめて整えます。', null);
+      if (ans.scope === 'all') add('集客と販売をまとめて支援する', 'ホームページ・SNS・検索/マップ/AI検索の改善実行・EC出品をひとつのプランでご相談できます。', 'marutto');
+      else if (pain === 'hp_sns') add('ホームページとSNSを基本から始める', '1ページのホームページと月8本のSNS発信から、必要な集客の土台を整えます。', 'pack_light');
+      else add('SNS発信と検索・マップの月次分析を進める', '月16本のSNS発信と検索・マップ・AI検索の月次レポートを組み合わせます。', 'pack_sns_report');
+      return { pri: pri, svc: svc };
+    }
     if (pain === 'dx') {
       add('まず、繰り返し作業と業務の流れを整理する', '手入力・転記・確認・情報共有などにかかる時間を把握し、減らしたい作業から優先順位をつけます。', 'itdx');
       if (has('biz') || has('ai')) add('今あるツールを活かして、無理のない改善を考える', '既存の業務管理ツールやAIを確認し、二重入力や手作業を減らす方法を検討します。', 'itdx');
@@ -172,7 +195,7 @@
     if (pri.length < 2 && ans.scope === 'talk' && pain !== 'other') add('まずは無料相談で、今の状況を一緒に確かめる', 'いきなり申し込む必要はありません。近くの同業店と見比べた結果をお見せしたうえで、続けるかどうかを決めていただけます。', null);
     if (pri.length < 2) add('毎月同じ数字を測って、変化を確かめる', '始める前の数字を記録しておくと、やったことが効いているかどうかを確かめられます。', ans.scope === 'talk' ? null : 'seo');
 
-    if (ans.scope === 'all' && svc.length >= 2) svc.push('marutto');
+    if (ans.scope === 'all' && svc.length >= 2 && pain !== 'sell') svc.unshift('marutto');
     return { pri: pri, svc: svc.slice(0, 3) };
   }
 
@@ -255,14 +278,14 @@
     // 5問ではわからないこと（相談で確かめること）
     var un = el('div', 'r-unknown'); un.appendChild(el('h4', null, 'この診断では、まだわからないこと'));
     var uu = el('ul');
-    (ans.pain === 'dx' ? ['日々の作業の流れ・手入力や重複作業の内容', '現在使っているツール・連携の可否・権限', '改善前の作業時間・費用・導入時の注意点'] : ['近くの同業店と比べて、どこに差があるか（マップの写真・口コミ・検索の順番など）', '今の数字（マップの表示回数・問い合わせや予約の数など）', 'お店で用意できるもの（写真・権限・作業の時間）']).forEach(function (t) { uu.appendChild(el('li', null, t)); });
+    ((ans.pain === 'dx' || ans.pain === 'dx_growth') ? ['日々の作業の流れ・手入力や重複作業の内容', '現在使っているツール・連携の可否・権限', '改善前の作業時間・費用・導入時の注意点'] : ['近くの同業店と比べて、どこに差があるか（マップの写真・口コミ・検索の順番など）', '今の数字（マップの表示回数・問い合わせや予約の数など）', 'お店で用意できるもの（写真・権限・作業の時間）']).forEach(function (t) { uu.appendChild(el('li', null, t)); });
     un.appendChild(uu); un.appendChild(el('p', 'meta', 'ここはご相談のときに一緒に確かめます。全部のサービスを申し込む必要はありません。'));
     box.appendChild(un);
 
-    var msg = 'まちプロの無料診断をしました。\n業種：' + ind.name + '\n困りごと：' + label('pain', ans.pain) + '\n使っているもの：' + label('tools', ans.tools || []) + '\n問い合わせ・予約：' + label('inq', ans.inq) + '\n希望：' + label('scope', ans.scope) + '\n先にやること：' + r.pri.map(function (p) { return p.title; }).join('／') + '\nこの診断結果を見ながら、30分ほど相談したいです。';
+    var msg = 'まちプロの無料診断をしました。\n業種：' + ind.name + '\n困りごと：' + label('pain', ans.pain) + '\n使っているもの：' + label('tools', ans.tools || []) + '\n問い合わせ・予約：' + label('inq', ans.inq) + '\n希望：' + label('scope', ans.scope) + '\n先にやること：' + r.pri.map(function (p) { return p.title; }).join('／') + '\n合いそうなサービス：' + (r.svc.length ? r.svc.map(function(k) { return SVC[k].name; }).join('／') : '個別にご相談') + '\nこの診断結果を見ながら、30分ほど相談したいです。';
     var cta = el('div', 'r-cta');
     cta.appendChild(el('h4', null, 'この診断結果を見ながら、30分の無料相談'));
-    cta.appendChild(el('p', null, ans.pain === 'dx' ? '下のボタンで、診断の内容が入ったLINEのメッセージが開きます。そのまま送っていただければ、業務の現状と改善の進め方を30分ほどで一緒に整理します（相談の日時はLINEで決めます）。連絡先の入力はいりません。' : '下のボタンで、診断の内容が入ったLINEのメッセージが開きます。そのまま送っていただければ、近くの同業店と見比べた結果と一緒に、進め方を30分ほどでご説明します（相談の日時はLINEで決めます）。連絡先の入力はいりません。'));
+    cta.appendChild(el('p', null, (ans.pain === 'dx' || ans.pain === 'dx_growth') ? '下のボタンで、診断の内容が入ったLINEのメッセージが開きます。そのまま送っていただければ、業務の現状と改善の進め方を30分ほどで一緒に整理します（相談の日時はLINEで決めます）。連絡先の入力はいりません。' : '下のボタンで、診断の内容が入ったLINEのメッセージが開きます。そのまま送っていただければ、近くの同業店と見比べた結果と一緒に、進め方を30分ほどでご説明します（相談の日時はLINEで決めます）。連絡先の入力はいりません。'));
     var line = el('a', 'btn line', 'この結果をLINEで送って30分相談する');
     line.href = 'https://line.me/R/oaMessage/' + LINE_ID + '/?' + encodeURIComponent(msg);
     line.setAttribute('data-ev', 'check_line');
